@@ -5,7 +5,9 @@
 2. Add an `immich` namespace with [Immich](https://docs.immich.app/install/kubernetes/)
    for an additional copy of iPhone photos, retaining existing originals.
    Follow the [Immich implementation handoff](immich.md) one step per agent
-   session; [execution progress](immich-progress.md) starts at step 1. Scope
+   session; [execution progress](immich-progress.md) records step 1 complete and
+   step 2 next. Complete the separately requested [filesystem-growth prerequisite](immich.md#local-filesystem-prerequisite-before-step-5)
+   before step 5. Scope
    includes media/Immich resource allocation and Grafana headroom visibility.
 3. Plan how to reinstall the second node with Proxmox and use it for cluster
    capacity or backup.

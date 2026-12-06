@@ -1,6 +1,8 @@
 # Immich implementation handoff
 
-Status: final, owner-approved sequential handoff; no implementation step has started.
+Status: owner-approved sequential handoff; step 1 completed on 2026-12-06,
+with a separately approved pre-deployment storage prerequisite. See the
+[progress ledger](immich-progress.md) and [baseline](immich-step-1.md).
 Planning date: 2026-11-06. No workloads or NAS settings were changed during
 planning. A subsequent owner request to execute the next step authorizes that
 step within the agreed scope. Do not execute implementation during plan review.
@@ -277,6 +279,31 @@ README. Do not install from mutable main/release/latest tags or copy today's
 main Compose as if it were a released compatibility contract. Pin all images
 by version and digest; keep server and ML on the same selected release.
 
+## Local filesystem prerequisite before step 5
+
+On 2026-12-06, following the [step-1 storage inspection](immich-step-1.md#storage-budget),
+the owner approved recording a separate maintenance task to grow the K3s VM's
+root LV/ext4 filesystem by **32 GiB from existing free LVM extents**. The VM's
+200 GiB virtual disk already contains sufficient unassigned space; no Proxmox
+disk enlargement is proposed. This resolves the design decision, not the live
+capacity prerequisite.
+
+Run this maintenance only when separately requested, before beginning step 5.
+Keep its plan/evidence under root `plans/`. Verify a recent successful VM backup
+covering the root disk, available recovery access, current `pvs/vgs/lvs` and
+filesystem mapping before any write. The inspected target was
+`/dev/ubuntu-vg/ubuntu-lv`, mounted at `/`; revalidate it. Grow only that LV and
+its ext4 filesystem by the agreed amount, without shrinking, deleting data or
+consuming all VG free space. Record before/after sizes and free space, filesystem
+health, Kubernetes/Argo readiness and application access. Stop on mapping or
+backup uncertainty. No resize is included implicitly in steps 1–4.
+
+After growth, recheck the 20 GiB incremental Immich local-storage allowance
+against current and retained usage, leaving at least 15 GiB or 10% of root free
+(whichever is larger). Step 5 must verify linked maintenance evidence and current
+headroom; if the prerequisite is incomplete, mark that step waiting. NAS photos
+capacity and permissions remain the separate step-4 responsibility.
+
 ## Sequential implementation steps
 
 Execute one numbered step per owner invocation, then stop. The cross-cutting
@@ -384,6 +411,8 @@ recorded. Storage readiness is not a backup/restore test.
 Renovate grouping and consistent policy changes on a dedicated preparation
 branch. No Immich deployment and no production metrics scrape activation yet.
 
+- Verify the [local-filesystem prerequisite](#local-filesystem-prerequisite-before-step-5)
+  is complete with linked evidence and adequate current headroom; otherwise wait.
 - Create ns-immich/base and overlays/prod on a named preparation branch. Record
   it in the ledger. Never merge/push that overlay to main in this step: the
   existing ApplicationSet would discover and deploy it immediately. Push the
@@ -678,7 +707,9 @@ backup/snapshots deferred. Do not mark the long-term iCloud objective complete.
 
 ## Facts to verify during execution, not assumptions
 
-No live cluster or NAS inspection was performed during this planning session.
+No live cluster or NAS inspection was performed during the original planning
+session. The [step-1 baseline](immich-step-1.md) now records dated cluster,
+resource, release and local-storage inspections; NAS behavior remains unverified.
 The implementing agent must discover current headroom, installed versions,
 export path/permissions/quota, supported config/API behavior, compatible image
 digests, mobile edited-file behavior, completed originals download and VPN
@@ -705,8 +736,9 @@ The following review does not override the confirmed choices above.
   Media playback takes priority; Immich background work may slow or wait until
   overnight. This supersedes the earlier no-special-tuning preference.
   Current requirements list 6 GB minimum/8 GB recommended RAM for
-  the application; the shared VM has 16 GB allocated. No live-headroom conclusion
-  has been established. Choose actual settings from evidence and simultaneous
+  the application; the shared VM has 16 GB allocated. The dated step-1 baseline
+  supports an initial CPU/memory proposal but identifies a local-storage
+  prerequisite. Choose actual settings from evidence and simultaneous
   playback/import validation, not equal per-application allocations.
 - Accepted review decision: standard mobile backup is the default. Verify edited
   samples and discuss any limitation before full import; no custom migration

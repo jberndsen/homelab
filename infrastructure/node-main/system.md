@@ -43,6 +43,11 @@
 
 ## External services and access
 
+- On 2026-12-04, the owner confirmed media playback is normally one stream;
+  size coexistence with Immich for two simultaneous large-file 4K HDR streams
+  without transcoding. Preserve playback priority. Verify actual client playback
+  mode during coexistence tests rather than assuming every session direct-plays.
+
 - Source files and the configured `kubectl` client live on the dev laptop,
   outside the K3s VM. Plaintext credentials and private keys stay outside Git.
 - The hosted Renovate GitHub app is enabled. Its repository settings are in
@@ -53,6 +58,12 @@
   [monitoring operations](ns-monitoring/README.md) for monitoring access.
 
 ## Recovery sources
+
+- On 2026-12-06, the owner approved planning a separate pre-Immich maintenance
+  task to grow the K3s VM root filesystem by 32 GiB using existing free LVM
+  space, after backup verification. This did not authorize immediate execution.
+  See the [prerequisite and execution boundary](../../plans/immich.md#local-filesystem-prerequisite-before-step-5);
+  dated layout/capacity observations belong in the step evidence, not this record.
 
 - For the planned Immich deployment, the owner confirmed on 2026-11-06 that
   UNAS Pro has a new empty Shared Drive named `photos`, intended for photo
