@@ -125,3 +125,7 @@ No new owner-dependent durable facts changed, so system records need no update.
 Monitoring operations now document the dashboard, formulas, collection and gaps.
 Next numbered step is **3 — Media resource settings and validation**; it has not
 started and requires the next owner instruction.
+
+Final settled allocation check: **460m CPU / 612Mi memory**, matching kubectl
+after the five-minute restart lookback expired. Completion documentation checkpoint
+`ceb1800` is on main; this follow-up records the settled sample explicitly.
