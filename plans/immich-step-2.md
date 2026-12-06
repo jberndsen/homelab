@@ -56,3 +56,9 @@ The separately planned 32 GiB root increase remains unexecuted and unauthorized.
 - Next: review, commit/push monitoring implementation, wait for Argo, verify live
   cAdvisor authorization/cardinality, collectors, Grafana provisioning/queries,
   history and unchanged media Pod identities. Step remains in progress.
+
+## Review
+
+Standards review: no findings. Spec review: one rolling-minimum label implied
+a fixed selected-range minimum; corrected the legend and panel description.
+No scope or allocation correctness findings. Live verification still pending.

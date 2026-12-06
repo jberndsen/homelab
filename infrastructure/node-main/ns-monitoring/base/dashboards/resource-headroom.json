@@ -387,7 +387,7 @@
           },
           "editorMode": "code",
           "expr": "min_over_time(node_memory_MemAvailable_bytes{job=\"node-exporter\"}[$__range])",
-          "legendFormat": "minimum in selected range",
+          "legendFormat": "rolling minimum (dashboard-duration lookback)",
           "refId": "B",
           "instant": false,
           "range": true
@@ -395,7 +395,7 @@
       ],
       "title": "VM · actual available RAM",
       "type": "timeseries",
-      "description": "Kernel estimate of RAM available without swapping, including reclaimable cache. Not allocatable minus requests. Swap is not safe extra RAM."
+      "description": "Kernel estimate of RAM available without swapping, including reclaimable cache. Not allocatable minus requests. Swap is not safe extra RAM. The minimum at each point looks back by the full dashboard duration; only the final point is the minimum over the selected interval."
     },
     {
       "datasource": {
