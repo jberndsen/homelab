@@ -26,8 +26,11 @@ only when that step's acceptance is satisfied and durable evidence is recorded.
 
 ## Current checkpoint
 
-- Branch: `main`, based on `42a3d013e347b08c63ed0a43c018ea7bfea91de0`.
-  Step-1 evidence commit will be recorded in the subsequent ledger checkpoint.
+- Branch: `main`; evidence commit `87be360` (`docs: complete Immich prerequisite
+  and resource baseline`), based on `42a3d013e347b08c63ed0a43c018ea7bfea91de0`.
+  This subsequent ledger checkpoint records that commit. Publication target is
+  `origin/main`; verify remote equality when resuming. No PR was created and
+  neither commit contains deployable configuration changes.
 - Deployed changes from this plan: none.
 - NAS changes from this plan: none.
 - Pending owner action for step 1: none. On 2026-12-06 the owner approved
