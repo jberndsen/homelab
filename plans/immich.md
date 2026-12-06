@@ -1,8 +1,9 @@
 # Immich implementation handoff
 
-Status: owner-approved sequential handoff; step 1 completed on 2026-12-06,
+Status: owner-approved sequential handoff; steps 1 and 2 completed on 2026-12-06,
 with a separately approved pre-deployment storage prerequisite. See the
-[progress ledger](immich-progress.md) and [baseline](immich-step-1.md).
+[progress ledger](immich-progress.md), [baseline](immich-step-1.md) and
+[resource visibility evidence](immich-step-2.md).
 Planning date: 2026-11-06. No workloads or NAS settings were changed during
 planning. A subsequent owner request to execute the next step authorizes that
 step within the agreed scope. Do not execute implementation during plan review.

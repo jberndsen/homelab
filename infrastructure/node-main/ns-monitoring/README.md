@@ -116,7 +116,9 @@ and container identities and use the same Deployment-owner join.
   Unset requests contribute no reservation, not no consumption. Current Pods have
   neither native sidecars (restartable init containers) nor Pod-level resources;
   the formula does not model those features or in-place resize status. Rework it
-  before introducing them. Unscheduled Pending Pods are not charged to this node.
+  before introducing them. Unscheduled Pending Pods are not charged to this node. After a Prometheus
+  restart, deleted-Pod series may linger for the normal five-minute lookback
+  when stale markers were missed; let samples settle before comparing to kubectl.
 - **Unallocated requests** means allocatable minus effective requests. It is
   scheduler accounting, not available RAM or a promise that a new workload fits.
   **MemAvailable** is a separate kernel estimate, including reclaimable cache.

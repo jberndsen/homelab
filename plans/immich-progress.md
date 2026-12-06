@@ -3,8 +3,8 @@
 This ledger is the execution checkpoint for [the Immich plan](immich.md).
 Read that plan's clean-session execution contract before changing status.
 
-Status: step 2 in progress; storage prerequisite remains a separate task.
-Next step: **2 — Resource-allocation and headroom visibility**.
+Status: steps 1 and 2 complete; storage prerequisite remains a separate task.
+Next step: **3 — Media resource settings and validation**.
 Last execution update: 2026-12-06.
 
 ## Step status
@@ -12,7 +12,7 @@ Last execution update: 2026-12-06.
 | Step | Work | Status | Evidence / checkpoint |
 | --- | --- | --- | --- |
 | 1 | Prerequisites and resource/release baseline | complete | [Baseline and exact resume point](immich-step-1.md) |
-| 2 | Resource-allocation and headroom visibility | in progress | [Execution evidence](immich-step-2.md) |
+| 2 | Resource-allocation and headroom visibility | complete | [Execution evidence](immich-step-2.md) |
 | 3 | Media resource settings and validation | pending | — |
 | 4 | Photos NFS preparation and validation | pending | — |
 | 5 | Complete deployment preparation on a non-deploying branch | pending | — |
@@ -26,24 +26,29 @@ only when that step's acceptance is satisfied and durable evidence is recorded.
 
 ## Current checkpoint
 
-- Branch: `main`; evidence commit `87be360` (`docs: complete Immich prerequisite
-  and resource baseline`), based on `42a3d013e347b08c63ed0a43c018ea7bfea91de0`.
-  This subsequent ledger checkpoint records that commit. Publication target is
-  `origin/main`; verify remote equality when resuming. No PR was created and
-  neither commit contains deployable configuration changes.
-- Deployed changes from this plan: none.
-- NAS changes from this plan: none.
-- Pending owner action for step 1: none. On 2026-12-06 the owner approved
-  recording a separate pre-deployment prerequisite: grow root LV/filesystem by
-  32 GiB from existing free LVM extents, after backup checks. This is planning
-  approval, not authorization to resize now. See the [maintenance gate](immich.md#local-filesystem-prerequisite-before-step-5).
-- Next safe action: resume authorized step 2 using its evidence record. Complete the
-  separately requested storage task before step 5; no step may silently resize.
-- Active blockers to step 2: none established. Deployment remains conditional on
-  filesystem growth and the later NAS/resource/sample acceptance checks.
-- Unrelated pre-existing modification: `plans/nut-incidents.md`, preserved and
-  excluded from this task's commits. Scratch evidence is ignored under
-  `tmp/immich-step-1/`; the committed report is sufficient for resumption.
+- Branch `main`; implementation `a240851`, review correction `153a374`, both
+  pushed to origin/main. Argo deployed `153a374`, Synced/Healthy/Succeeded.
+  This subsequent documentation checkpoint records live acceptance.
+- Step 2 complete; [evidence and limitations](immich-step-2.md).
+- Monitoring-only rollout: Prometheus, Grafana and Node Exporter. All six targets
+  Up; existing history retained. Media Pod identities/resources/restarts unchanged.
+- No NAS, Immich, media-resource or filesystem changes. The separate planned
+  32 GiB root increase remains unexecuted and is required before step 5.
+- Next safe action, only on the next owner request: **3 — Media resource settings
+  and validation**. No owner action blocks completed step 2.
+- `plans/nut-incidents.md` remains the unrelated pre-existing edit, excluded from
+  these commits. Raw evidence in ignored `tmp/immich-step-2/`; committed evidence
+  is sufficient to continue without chat history.
+
+## 2026-12-06 — step 2 complete
+
+Added and deployed resource allocation/headroom dashboard, explicit missing
+settings, usage/peaks, memory/CFS/OOM diagnostics and VM disk/pressure views.
+Render, server dry-run, Prometheus configuration and all dashboard expressions
+passed. Actual Grafana usage and unset cards verified. Standards review passed;
+spec review's rolling-minimum label finding corrected before deployment.
+New metric history begins at rollout; no coexistence test claimed. See evidence
+for cardinality, restart lookback caveat and the optional synthetic test limitation.
 
 ## 2026-12-04 inspection / 2026-12-06 completion — step 1
 
