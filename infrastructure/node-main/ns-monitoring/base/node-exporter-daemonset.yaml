@@ -42,6 +42,10 @@ spec:
             - --collector.filesystem
             - --collector.loadavg
             - --collector.stat
+            - --collector.pressure
+            - --collector.diskstats
+            # Whole VM disk only; do not double-count partitions or dm-0.
+            - --collector.diskstats.device-include=^sda$
             - --collector.filesystem.mount-points-exclude=^/(dev|proc|sys|run|var/lib/kubelet|var/lib/rancher/k3s/agent/containerd)($|/)
             - --collector.filesystem.fs-types-exclude=^(autofs|binfmt_misc|bpf|cgroup2?|configfs|debugfs|devpts|devtmpfs|fusectl|hugetlbfs|iso9660|mqueue|nsfs|overlay|proc|procfs|pstore|rpc_pipefs|securityfs|selinuxfs|squashfs|erofs|sysfs|tracefs|tmpfs)$
 

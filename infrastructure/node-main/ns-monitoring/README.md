@@ -56,7 +56,7 @@ The overview has three expanded sections:
 | Section | Coverage | Filters |
 | --- | --- | --- |
 | System | VM CPU, memory, root disk available, ens18 receive/transmit and netdev collector health | Always the Ubuntu/K3s VM |
-| Cluster | Five expected scrape targets, Node Ready/pressure, PVC binding and namespace-level Deployment replica totals | Always the whole cluster |
+| Cluster | Six expected scrape targets, Node Ready/pressure, PVC binding and namespace-level Deployment replica totals | Always the whole cluster |
 | Workloads | Desired/available replicas, container readiness, CPU cores, memory working set and restarts | Workload namespace and Deployment; default media / All |
 
 The workload dropdown is populated from Deployment metrics. Pod/container
@@ -68,7 +68,7 @@ the consumption series. The selected-range restart increase uses current owners;
 it does not count already-deleted Pods and may be fractional due to extrapolation.
 
 The scrape-target panel distinguishes Up (1), Down (0) and Missing (-1) for
-the five configured jobs. Other absent measurements display No data; no zero
+the six configured jobs. Other absent measurements display No data; no zero
 fill or null bridging turns missing data into health. Node/PVC/readiness values
 describe Kubernetes state, not working playback, filesystem integrity or backups.
 Rate windows adapt with `$__rate_interval`; memory/disk use byte units, network
@@ -99,6 +99,73 @@ To update the Git-managed dashboard:
 Provisioning recreates the curated definition from Git after storage loss.
 UI-only learning changes still require Grafana database recovery after storage
 loss; see the recovery procedure below.
+
+### Resource allocation and headroom dashboard
+
+Open [Monitoring - Resource allocation and headroom](http://grafana.home.arpa/d/resource-headroom)
+in Homelab. Its [JSON](base/dashboards/resource-headroom.json) is provisioned
+alongside the overview with the same provider and data source. Default selection
+is media / All; Immich becomes selectable when its Deployments exist. No Immich
+measurements exist before deployment. Both dashboards preserve namespace, Pod
+and container identities and use the same Deployment-owner join.
+
+- **Node allocation** covers all namespaces/owner kinds, including Argo's
+  StatefulSet. For bound Pending/Running Pods it sums
+  `max(sum(regular container requests), max(ordinary init requests)) + overhead`.
+  Completed Jobs are excluded. Compare with `kubectl describe node` before sizing.
+  Unset requests contribute no reservation, not no consumption. Current Pods have
+  neither native sidecars (restartable init containers) nor Pod-level resources;
+  the formula does not model those features or in-place resize status. Rework it
+  before introducing them. Unscheduled Pending Pods are not charged to this node.
+- **Unallocated requests** means allocatable minus effective requests. It is
+  scheduler accounting, not available RAM or a promise that a new workload fits.
+  **MemAvailable** is a separate kernel estimate, including reclaimable cache.
+  Keep allowance for host/K3s services and startup/rollout demand; swap is not
+  additional safe RAM. VM CPU busy includes iowait, which is shown separately.
+- **Deployment detail** overlays usage, requests and limits. Four configuration
+  panels explicitly show Configured versus Unset / zero for each container.
+  No data remains No data when the inventory/source is unavailable. Requests
+  are not caps; exceeding one alone is not failure. Running unrequested-container
+  inventories cover the entire cluster, not just Deployments.
+- **Peaks** are the maximum retained working-set sample or five-minute CPU mean
+  (evaluated every minute) within the selected range. They are not lifetime or
+  instantaneous peaks. Current-owner joins omit already-deleted Pods in instant
+  summaries. History/target gaps can hide peaks; check coverage in Explore.
+- **Memory detail and contention** show RSS/cache/swap, CFS throttled-period
+  fraction, restarts, last OOM termination evidence and cgroup OOM-event increase.
+  Working set includes some cache; none of these are application heap alone.
+  No CPU quota may mean no CFS series; absent data must not be read as zero.
+  Last-termination OOM evidence may predate the selected range; it is not an
+  event count. Restart/counter increases can be fractional from extrapolation.
+- **VM contention** includes PSI some-stall time, disk throughput/busy time and
+  ens18 traffic. Diskstats includes only the verified whole virtual disk `sda`,
+  avoiding double counting `sda3`/`dm-0`. This is not NAS/Proxmox physical I/O;
+  busy time is not a precise parallel-storage saturation measure. Pressure and
+  diskstats use the existing read-only host procfs mount, without new privileges.
+
+New cAdvisor/PSI/disk history begins at the step-2 rollout; no earlier peaks can
+be reconstructed. Inspect all six expected targets, collector success and
+`count_over_time(metric[7d])` before drawing conclusions. A successful scrape
+alone does not prove a specific metric exists or media playback works.
+
+Useful Explore queries (no credentials or port-forward required via the
+[read-only query method](#read-only-cluster-inspections)):
+
+```promql
+count by (__name__) ({job="kubelet-cadvisor"})
+scrape_samples_post_metric_relabeling{job="kubelet-cadvisor"}
+node_scrape_collector_success{job="node-exporter",collector=~"diskstats|pressure"}
+container_memory_rss{job="kubelet-cadvisor",namespace="media"}
+100 * rate(container_cpu_cfs_throttled_periods_total{job="kubelet-cadvisor"}[5m]) / rate(container_cpu_cfs_periods_total{job="kubelet-cadvisor"}[5m])
+rate(node_pressure_io_waiting_seconds_total{job="node-exporter"}[5m])
+```
+
+When updating either dashboard, keep its own UID/title, `id: null`,
+`editable: false` and data-source UID `prometheus`. Render/server dry-run, validate
+PromQL against actual series, review the diff, then push main for Argo. Verify
+provisioned JSON, queries, original targets and unchanged history after rollout.
+Do not change resources from idle-only measurements or treat this dashboard as
+proof of two-stream/Immich coexistence; that remains a later acceptance test.
 
 Strict-scope grafana-admin supplies the initial admin-user/admin-password.
 Anonymous access and self-signup are disabled. The bootstrap password only
@@ -165,12 +232,10 @@ backup restoration still require a separate, deliberately planned test.
 
 Use kubectl top for recent consumption and the Prometheus queries below for
 history. Inspect monitoring container restart counts/last termination state and
-events for OOMs. Container CFS throttling metrics are not retained by the narrow
-kubelet-resource scrape; do not interpret their absence as zero throttling.
-For a targeted inspection, Node Exporter's existing read-only host mount can
-read each container's cgroup `cpu.stat`; match the current runtime container ID
-to its cgroup and compare `nr_throttled`/`throttled_usec` across two observations.
-Do not change exporters, runtime permissions or scrape scope merely for this check.
+events for OOMs. The narrow kubelet-resource scrape retains CPU/working set; the separate
+kubelet-cadvisor job retains CFS throttling and memory detail. See the resource
+dashboard below. No CFS series for an unbounded container is not proof of zero
+throttling or contention; inspect target health and configured limits first.
 
 Check `min_over_time(up[15m]) < 1` and current target errors as well as the
 expected-target view. Check `prometheus_tsdb_compactions_failed_total` and
@@ -336,7 +401,13 @@ Only container_cpu_usage_seconds_total and container_memory_working_set_bytes
 are retained from this job, excluding empty namespace/Pod/container identities
 and container=POD. Namespace, Pod and container names are preserved; the node
 label comes from discovery. Cardinality grows with container count and Pod churn.
-The broader cAdvisor endpoint was inspected but is not scraped.
+The same TLS/discovery and name-scoped nodes/metrics permission also serve
+`kubelet-cadvisor` at `/metrics/cadvisor`. Only named workload-container CFS
+periods, throttled periods/seconds, RSS, cache, swap and OOM-event counters are
+retained. Empty identities and `container=POD` are excluded; no duplicate CPU
+usage or working-set series are collected. No nodes/proxy or socket access is
+needed. See [step-2 evidence](../../../plans/immich-step-2.md) for verified
+ServiceAccount access, cardinality and the start of this additional history.
 
 ```promql
 rate(container_cpu_usage_seconds_total{job="kubelet-resource",namespace="media",container!="",container!="POD"}[5m])

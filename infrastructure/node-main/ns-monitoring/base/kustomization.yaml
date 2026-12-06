@@ -31,6 +31,7 @@ configMapGenerator:
   - name: grafana-dashboards
     files:
       - dashboards/monitoring-overview.json
+      - dashboards/resource-headroom.json
   - name: prometheus-config
     files:
       - prometheus.yaml

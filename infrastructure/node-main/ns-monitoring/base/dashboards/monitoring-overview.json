@@ -747,7 +747,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "(up{job=\"prometheus\"} or (absent(up{job=\"prometheus\"}) * -1)) or (up{job=\"node-exporter\"} or (absent(up{job=\"node-exporter\"}) * -1)) or (up{job=\"node-exporter-network\"} or (absent(up{job=\"node-exporter-network\"}) * -1)) or (up{job=\"kube-state-metrics\"} or (absent(up{job=\"kube-state-metrics\"}) * -1)) or (up{job=\"kubelet-resource\"} or (absent(up{job=\"kubelet-resource\"}) * -1))",
+          "expr": "(up{job=\"prometheus\"} or (absent(up{job=\"prometheus\"}) * -1)) or (up{job=\"node-exporter\"} or (absent(up{job=\"node-exporter\"}) * -1)) or (up{job=\"node-exporter-network\"} or (absent(up{job=\"node-exporter-network\"}) * -1)) or (up{job=\"kube-state-metrics\"} or (absent(up{job=\"kube-state-metrics\"}) * -1)) or (up{job=\"kubelet-resource\"} or (absent(up{job=\"kubelet-resource\"}) * -1)) or (up{job=\"kubelet-cadvisor\"} or (absent(up{job=\"kubelet-cadvisor\"}) * -1))",
           "legendFormat": "{{job}}",
           "refId": "A",
           "instant": true,
@@ -1765,7 +1765,7 @@
   },
   "timezone": "browser",
   "title": "Monitoring - Overview",
-  "version": 2,
+  "version": 3,
   "uid": "monitoring-overview",
   "id": null,
   "tags": [

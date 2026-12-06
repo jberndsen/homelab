@@ -53,3 +53,29 @@ scrape_configs:
       - source_labels: [container]
         regex: POD
         action: drop
+  - job_name: kubelet-cadvisor
+    scheme: https
+    metrics_path: /metrics/cadvisor
+    authorization:
+      credentials_file: /var/run/secrets/kubernetes.io/serviceaccount/token
+    tls_config:
+      ca_file: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+    kubernetes_sd_configs:
+      - role: node
+        selectors:
+          - role: node
+            field: metadata.name=vm-ubuntu-k3s
+    relabel_configs:
+      - source_labels: [__meta_kubernetes_node_name]
+        target_label: node
+    # Retain only named-container memory detail and CFS diagnostics.
+    metric_relabel_configs:
+      - source_labels: [__name__]
+        regex: container_cpu_cfs_periods_total|container_cpu_cfs_throttled_periods_total|container_cpu_cfs_throttled_seconds_total|container_memory_rss|container_memory_cache|container_memory_swap|container_oom_events_total
+        action: keep
+      - source_labels: [namespace, pod, container]
+        regex: .+;.+;.+
+        action: keep
+      - source_labels: [container]
+        regex: POD
+        action: drop

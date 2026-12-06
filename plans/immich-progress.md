@@ -3,7 +3,7 @@
 This ledger is the execution checkpoint for [the Immich plan](immich.md).
 Read that plan's clean-session execution contract before changing status.
 
-Status: step 1 complete; storage prerequisite approved as a separate task.
+Status: step 2 in progress; storage prerequisite remains a separate task.
 Next step: **2 — Resource-allocation and headroom visibility**.
 Last execution update: 2026-12-06.
 
@@ -12,7 +12,7 @@ Last execution update: 2026-12-06.
 | Step | Work | Status | Evidence / checkpoint |
 | --- | --- | --- | --- |
 | 1 | Prerequisites and resource/release baseline | complete | [Baseline and exact resume point](immich-step-1.md) |
-| 2 | Resource-allocation and headroom visibility | pending | — |
+| 2 | Resource-allocation and headroom visibility | in progress | [Execution evidence](immich-step-2.md) |
 | 3 | Media resource settings and validation | pending | — |
 | 4 | Photos NFS preparation and validation | pending | — |
 | 5 | Complete deployment preparation on a non-deploying branch | pending | — |
@@ -37,7 +37,7 @@ only when that step's acceptance is satisfied and durable evidence is recorded.
   recording a separate pre-deployment prerequisite: grow root LV/filesystem by
   32 GiB from existing free LVM extents, after backup checks. This is planning
   approval, not authorization to resize now. See the [maintenance gate](immich.md#local-filesystem-prerequisite-before-step-5).
-- Next safe action: execute step 2 only on a new owner request. Complete the
+- Next safe action: resume authorized step 2 using its evidence record. Complete the
   separately requested storage task before step 5; no step may silently resize.
 - Active blockers to step 2: none established. Deployment remains conditional on
   filesystem growth and the later NAS/resource/sample acceptance checks.
