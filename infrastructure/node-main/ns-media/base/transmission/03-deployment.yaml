@@ -44,7 +44,7 @@ spec:
 
       containers:
         - name: transmission
-          image: lscr.io/linuxserver/transmission@sha256:5baf08cd73a566699f35baad3c4a84ba7d7057220566c5fb29969bf2292dc2ff
+          image: lscr.io/linuxserver/transmission@sha256:54d90761b75cac1c2af6901ce6edaac037cbd77ce8624236321e33154602f76a
           imagePullPolicy: IfNotPresent
 
           env:
