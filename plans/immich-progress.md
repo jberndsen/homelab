@@ -14,7 +14,7 @@ Last execution update: 2026-12-10.
 | 1 | Prerequisites and resource/release baseline | complete | [Baseline and exact resume point](immich-step-1.md) |
 | 2 | Resource-allocation and headroom visibility | complete | [Execution evidence](immich-step-2.md) |
 | 3 | Media resource settings and validation | complete | [Execution evidence](immich-step-3.md) |
-| 4 | Photos NFS preparation and validation | pending | — |
+| 4 | Photos NFS preparation and validation | waiting | [Export discovery and owner settings check](immich-step-4.md) |
 | 5 | Complete deployment preparation on a non-deploying branch | pending | — |
 | 6 | Release Immich and verify infrastructure | pending | — |
 | 7 | Phone samples, native backup and playback coexistence | pending | — |
@@ -25,6 +25,13 @@ resumes the first incomplete step; it never skips waiting work. Mark complete
 only when that step's acceptance is satisfied and durable evidence is recorded.
 
 ## Current checkpoint — 2026-12-10
+
+Step 4 inspection checkpoint on main: `dc5b2f8`. Step 4 is waiting on the
+owner's UniFi Drive settings check. The NAS already
+advertises photos to K3s and one additional client. Resume from the
+[step 4 evidence](immich-step-4.md) before applying bootstrap resources.
+
+## 2026-12-10 — step 3 complete
 
 Step 3 complete on main. Argo deployed four controlled groups through
 `7a11ed7`. All eight media apps passed rollout and basic function checks.
