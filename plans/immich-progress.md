@@ -3,8 +3,9 @@
 This ledger is the execution checkpoint for [the Immich plan](immich.md).
 Read that plan's clean-session execution contract before changing status.
 
-Status: steps 1 through 3 complete; storage prerequisite remains a separate task.
-Next step: **4 — Photos NFS preparation and validation**.
+Status: steps 1 through 4 complete; storage prerequisite remains a separate task.
+Next numbered step: **5 — Deployment preparation on a non-deploying branch**,
+after the separate 32 GiB root filesystem increase.
 Last execution update: 2026-12-10.
 
 ## Step status
@@ -14,7 +15,7 @@ Last execution update: 2026-12-10.
 | 1 | Prerequisites and resource/release baseline | complete | [Baseline and exact resume point](immich-step-1.md) |
 | 2 | Resource-allocation and headroom visibility | complete | [Execution evidence](immich-step-2.md) |
 | 3 | Media resource settings and validation | complete | [Execution evidence](immich-step-3.md) |
-| 4 | Photos NFS preparation and validation | waiting | [Kubernetes remount passed, owner browsing check pending](immich-step-4.md) |
+| 4 | Photos NFS preparation and validation | complete | [Photos mount, browsing and cleanup evidence](immich-step-4.md) |
 | 5 | Complete deployment preparation on a non-deploying branch | pending | — |
 | 6 | Release Immich and verify infrastructure | pending | — |
 | 7 | Phone samples, native backup and playback coexistence | pending | — |
@@ -26,12 +27,11 @@ only when that step's acceptance is satisfied and durable evidence is recorded.
 
 ## Current checkpoint — 2026-12-10
 
-Step 4 bootstrap and Kubernetes storage validation are committed on main at
-`91b70a7`. K3s mounted photos over NFSv3 and a replacement Pod read the
-test file. Both Pods were deleted. The PV is bound to the temporary claim
-pending owner browsing confirmation and cleanup. The owner identified .101
-as retired. Check its removal and the share quota in UniFi. Resume from the
-[step 4 evidence](immich-step-4.md).
+Step 4 is complete on main. Bootstrap commit `91b70a7` added the dedicated
+namespace and Retain PV. Final verification commit `95219b5` records owner
+browsing, K3s as the only advertised photos client, and cleanup. The PV is
+Available with no claimRef. See [step 4 evidence](immich-step-4.md). The
+separate root filesystem increase is still required before step 5.
 
 ## 2026-12-10 — step 3 complete
 

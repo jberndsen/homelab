@@ -1,9 +1,8 @@
 # Immich implementation handoff
 
-Status: owner-approved sequential handoff; steps 1 and 2 completed on 2026-12-06,
-with a separately approved pre-deployment storage prerequisite. See the
-[progress ledger](immich-progress.md), [baseline](immich-step-1.md) and
-[resource visibility evidence](immich-step-2.md).
+Status: steps 1 through 4 complete as of 2026-12-10. The separate 32 GiB
+root filesystem increase is due before step 5. See the
+[progress ledger](immich-progress.md) and [photos storage validation](immich-step-4.md).
 Planning date: 2026-11-06. No workloads or NAS settings were changed during
 planning. A subsequent owner request to execute the next step authorizes that
 step within the agreed scope. Do not execute implementation during plan review.
@@ -711,7 +710,7 @@ backup/snapshots deferred. Do not mark the long-term iCloud objective complete.
 
 No live cluster or NAS inspection was performed during the original planning
 session. The [step-1 baseline](immich-step-1.md) now records dated cluster,
-resource, release and local-storage inspections; NAS behavior remains unverified.
+resource, release and local-storage inspections; the [step 4 evidence](immich-step-4.md) records photos export and mount validation.
 The implementing agent must discover current headroom, installed versions,
 export path/permissions/quota, supported config/API behavior, compatible image
 digests, mobile edited-file behavior, completed originals download and VPN
