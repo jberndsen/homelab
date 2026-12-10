@@ -3,9 +3,9 @@
 This ledger is the execution checkpoint for [the Immich plan](immich.md).
 Read that plan's clean-session execution contract before changing status.
 
-Status: steps 1 and 2 complete; storage prerequisite remains a separate task.
-Next step: **3 — Media resource settings and validation**.
-Last execution update: 2026-12-06.
+Status: steps 1 through 3 complete; storage prerequisite remains a separate task.
+Next step: **4 — Photos NFS preparation and validation**.
+Last execution update: 2026-12-10.
 
 ## Step status
 
@@ -13,7 +13,7 @@ Last execution update: 2026-12-06.
 | --- | --- | --- | --- |
 | 1 | Prerequisites and resource/release baseline | complete | [Baseline and exact resume point](immich-step-1.md) |
 | 2 | Resource-allocation and headroom visibility | complete | [Execution evidence](immich-step-2.md) |
-| 3 | Media resource settings and validation | pending | — |
+| 3 | Media resource settings and validation | complete | [Execution evidence](immich-step-3.md) |
 | 4 | Photos NFS preparation and validation | pending | — |
 | 5 | Complete deployment preparation on a non-deploying branch | pending | — |
 | 6 | Release Immich and verify infrastructure | pending | — |
@@ -24,21 +24,15 @@ Allowed statuses: pending, in progress, waiting, complete. A later session
 resumes the first incomplete step; it never skips waiting work. Mark complete
 only when that step's acceptance is satisfied and durable evidence is recorded.
 
-## Current checkpoint
+## Current checkpoint — 2026-12-10
 
-- Branch `main`; implementation `a240851`, review correction `153a374`, both
-  pushed to origin/main. Argo deployed `153a374`, Synced/Healthy/Succeeded.
-  This subsequent documentation checkpoint records live acceptance.
-- Step 2 complete; [evidence and limitations](immich-step-2.md).
-- Monitoring-only rollout: Prometheus, Grafana and Node Exporter. All six targets
-  Up; existing history retained. Media Pod identities/resources/restarts unchanged.
-- No NAS, Immich, media-resource or filesystem changes. The separate planned
-  32 GiB root increase remains unexecuted and is required before step 5.
-- Next safe action, only on the next owner request: **3 — Media resource settings
-  and validation**. No owner action blocks completed step 2.
-- `plans/nut-incidents.md` remains the unrelated pre-existing edit, excluded from
-  these commits. Raw evidence in ignored `tmp/immich-step-2/`; committed evidence
-  is sufficient to continue without chat history.
+Step 3 complete on main. Argo deployed four controlled groups through
+`7a11ed7`. All eight media apps passed rollout and basic function checks.
+The owner confirmed smooth Jellyfin Direct Play. The
+[step 3 evidence](immich-step-3.md) records allocation headroom, rollout
+revisions and verification scope. Resume at step 4 on owner request.
+The separate 32 GiB root increase remains due before step 5.
+The unrelated local edit to plans/nut-incidents.md is excluded.
 
 ## 2026-12-06 — step 2 complete
 

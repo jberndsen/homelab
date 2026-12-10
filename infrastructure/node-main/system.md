@@ -43,6 +43,8 @@
 
 ## External services and access
 
+- On 2026-12-10, the owner confirmed Jellyfin may restart at any time with advance notice.
+
 - On 2026-12-04, the owner confirmed media playback is normally one stream;
   size coexistence with Immich for two simultaneous large-file 4K HDR streams
   without transcoding. Preserve playback priority. Verify actual client playback
