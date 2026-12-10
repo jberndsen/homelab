@@ -5,3 +5,4 @@ resources:
   - media-namespace.yaml
   - argocd-namespace.yaml
   - monitoring-namespace.yaml
+  - immich-namespace.yaml

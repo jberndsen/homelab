@@ -3,3 +3,4 @@ kind: Kustomization
 
 resources:
   - media-nfs-persistentvolume.yaml
+  - immich-photos-persistentvolume.yaml

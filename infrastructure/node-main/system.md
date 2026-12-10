@@ -77,8 +77,8 @@
   setup verification steps.
 - On 2026-11-06, the owner confirmed Collaborative Mode (All Squash) as the
   existing NAS NFS convention and chose the same for `photos`, retaining
-  UniFi/SMB browsing. Restrict access to the K3s VM where supported and verify
-  the actual rules during setup; do not infer restrictions from squash mode.
+  UniFi/SMB browsing. The owner confirmed on 2026-12-10 that the photos NFS client should be
+  the K3s VM alone. The extra client at `192.168.30.101` was a retired VM.
 
 - Application data recovery uses Proxmox backups of VM `103` with every
   application PVC disk included. External NAS media requires its own backup.
