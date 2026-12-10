@@ -63,7 +63,8 @@
 
 - On 2026-12-06, the owner approved planning a separate pre-Immich maintenance
   task to grow the K3s VM root filesystem by 32 GiB using existing free LVM
-  space, after backup verification. This did not authorize immediate execution.
+  space, after backup verification. The owner separately authorized execution on December 10. See the
+  [maintenance evidence](../../plans/immich-root-growth.md).
   See the [prerequisite and execution boundary](../../plans/immich.md#local-filesystem-prerequisite-before-step-5);
   dated layout/capacity observations belong in the step evidence, not this record.
 

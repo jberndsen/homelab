@@ -1,7 +1,7 @@
 # Immich implementation handoff
 
 Status: steps 1 through 4 complete as of 2026-12-10. The separate 32 GiB
-root filesystem increase is due before step 5. See the
+root filesystem increase is [complete](immich-root-growth.md). See the
 [progress ledger](immich-progress.md) and [photos storage validation](immich-step-4.md).
 Planning date: 2026-11-06. No workloads or NAS settings were changed during
 planning. A subsequent owner request to execute the next step authorizes that
@@ -289,7 +289,7 @@ root LV/ext4 filesystem by **32 GiB from existing free LVM extents**. The VM's
 disk enlargement is proposed. This resolves the design decision, not the live
 capacity prerequisite.
 
-Run this maintenance only when separately requested, before beginning step 5.
+The owner separately requested this maintenance and it was [completed on December 10](immich-root-growth.md). The following records the agreed procedure.
 Keep its plan/evidence under root `plans/`. Verify a recent successful VM backup
 covering the root disk, available recovery access, current `pvs/vgs/lvs` and
 filesystem mapping before any write. The inspected target was
