@@ -24,6 +24,13 @@ spec:
 
       containers:
         - name: sonarr
+          resources:
+            requests:
+              cpu: "100m"
+              memory: 384Mi
+            limits:
+              cpu: "1"
+              memory: 768Mi
           image: lscr.io/linuxserver/sonarr@sha256:339814bbf50599ac3b59077c252f29833d0138b59a062d0e82ce37bdc7f04f86
           imagePullPolicy: IfNotPresent
 
