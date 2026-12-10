@@ -17,13 +17,39 @@
   "packageRules": [
     {
       "description": "Review each container image independently before deployment",
-      "matchDatasources": ["docker"],
+      "matchDatasources": [
+        "docker"
+      ],
       "groupName": null
     },
     {
       "description": "Keep Kubernetes API migrations outside dependency image updates",
-      "matchDatasources": ["kubernetes-api"],
+      "matchDatasources": [
+        "kubernetes-api"
+      ],
       "enabled": false
+    },
+    {
+      "description": "Review matched Immich server and machine-learning releases together after a native backup",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "ghcr.io/immich-app/immich-server",
+        "ghcr.io/immich-app/immich-machine-learning"
+      ],
+      "groupName": "Immich application release",
+      "automerge": false
+    },
+    {
+      "description": "Review digest refreshes for the pinned PostgreSQL and vector extension combination separately",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "ghcr.io/immich-app/postgres"
+      ],
+      "allowedVersions": "/^17-vectorchord1\\.5\\.0-pgvector0\\.8\\.7$/"
     }
   ]
 }

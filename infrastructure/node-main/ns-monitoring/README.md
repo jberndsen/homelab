@@ -56,7 +56,7 @@ The overview has three expanded sections:
 | Section | Coverage | Filters |
 | --- | --- | --- |
 | System | VM CPU, memory, root disk available, ens18 receive/transmit and netdev collector health | Always the Ubuntu/K3s VM |
-| Cluster | Six expected scrape targets, Node Ready/pressure, PVC binding and namespace-level Deployment replica totals | Always the whole cluster |
+| Cluster | Eight expected scrape targets with Immich, Node Ready/pressure, PVC binding and namespace-level Deployment replica totals | Always the whole cluster |
 | Workloads | Desired/available replicas, container readiness, CPU cores, memory working set and restarts | Workload namespace and Deployment; default media / All |
 
 The workload dropdown is populated from Deployment metrics. Pod/container
@@ -146,7 +146,7 @@ and container identities and use the same Deployment-owner join.
   diskstats use the existing read-only host procfs mount, without new privileges.
 
 New cAdvisor/PSI/disk history begins at the step-2 rollout; no earlier peaks can
-be reconstructed. Inspect all six expected targets, collector success and
+be reconstructed. Inspect all configured targets, collector success and
 `count_over_time(metric[7d])` before drawing conclusions. A successful scrape
 alone does not prove a specific metric exists or media playback works.
 

@@ -1,0 +1,21 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: immich
+resources:
+- database-sealedsecret.yaml
+- immich-machine-learning-deployment.yaml
+- immich-machine-learning-service.yaml
+- immich-server-deployment.yaml
+- immich-server-service.yaml
+- ingress.yaml
+- model-cache.yaml
+- photos.yaml
+- postgres-data.yaml
+- postgres-deployment.yaml
+- postgres-service.yaml
+- valkey-deployment.yaml
+- valkey-service.yaml
+configMapGenerator:
+- name: immich-config
+  files:
+  - immich.json

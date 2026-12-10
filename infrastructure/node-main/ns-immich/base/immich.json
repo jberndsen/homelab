@@ -1,0 +1,46 @@
+{
+  "backup": {
+    "beta": false,
+    "database": {
+      "enabled": true,
+      "cronExpression": "0 2 * * *",
+      "keepLastAmount": 14
+    }
+  },
+  "ffmpeg": {
+    "threads": 1
+  },
+  "job": {
+    "thumbnailGeneration": {
+      "concurrency": 1
+    },
+    "metadataExtraction": {
+      "concurrency": 1
+    },
+    "videoConversion": {
+      "concurrency": 1
+    },
+    "faceDetection": {
+      "concurrency": 1
+    },
+    "smartSearch": {
+      "concurrency": 1
+    }
+  },
+  "machineLearning": {
+    "enabled": true,
+    "urls": [
+      "http://immich-machine-learning:3003"
+    ],
+    "facialRecognition": {
+      "enabled": true
+    },
+    "clip": {
+      "enabled": true
+    }
+  },
+  "storageTemplate": {
+    "enabled": true,
+    "template": "{{y}}/{{MM}}/{{filename}}"
+  }
+}

@@ -79,3 +79,9 @@ scrape_configs:
       - source_labels: [container]
         regex: POD
         action: drop
+  - job_name: immich-api
+    static_configs:
+      - targets: ['immich-server.immich.svc.cluster.local:8081']
+  - job_name: immich-workers
+    static_configs:
+      - targets: ['immich-server.immich.svc.cluster.local:8082']

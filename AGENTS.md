@@ -22,7 +22,9 @@ running. VM network metrics cover `ens18`; Proxmox/NAS/UPS coverage is not yet a
 
 For stateful image updates, review the release, take an application-native
 backup, update one pinned digest, wait for rollout, and run the application's
-smoke test. Do not introduce unattended updates or runtime socket access.
+smoke test. The Immich server and machine-learning images move together as one reviewed
+release with two pinned digests. PostgreSQL and Valkey each update separately.
+Do not introduce unattended updates or runtime socket access.
 
 # Repository
 

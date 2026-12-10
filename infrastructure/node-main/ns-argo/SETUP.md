@@ -382,7 +382,7 @@ widgets and play existing NAS media in Jellyfin. Do not use downloads, imports,
 deletions or library cleanup as tests. The manifests under `tests/` include a
 NAS **write** test; do not apply them as a read-only recovery check.
 For monitoring, verify Grafana login, its Prometheus data source and all three
-sections of the Git-managed overview. Check all five expected scrape targets
+sections of the Git-managed overview. Check all configured scrape targets
 using the [read-only monitoring queries](../ns-monitoring/README.md#read-only-cluster-inspections).
 These health checks do not prove backup coverage or restore success.
 
@@ -396,6 +396,8 @@ complete Argo diff and pending resource list before any manual Sync or resume.
 Routine changes use direct pushes; future Renovate changes use reviewed PRs.
 Stateful image updates still require release review, an application-native
 backup, one pinned digest update, rollout verification and the app's smoke test.
+The Immich server and machine-learning images move together as one reviewed
+release with two pinned digests. PostgreSQL and Valkey each update separately.
 Complete release review and backup before pushing or merging a deploying change.
 
 For a new app, add `ns-<name>/overlays/prod`, declare its namespace under

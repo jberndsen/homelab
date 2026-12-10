@@ -3,10 +3,68 @@
 ## 2026-12-10 prerequisite check
 
 At checkpoint `3232ec4`, step 5 was waiting at the [root filesystem prerequisite](immich.md#local-filesystem-prerequisite-before-step-5).
-The last completed checkpoint on main is `204009a` (step 4).
+The step 4 checkpoint on main was `204009a` (step 4).
 The K3s node reported Ready and 101049368 Ki of ephemeral-storage capacity
 (96.4 GiB). At that checkpoint there was no completion evidence for the increase.
 This read-only inspection made no changes to storage or workloads.
 
 The owner subsequently authorized the [completed maintenance](immich-root-growth.md).
-The storage prerequisite passed. Deployment preparation is pending.
+The storage prerequisite passed. Deployment preparation began from main at `d9d56d7`.
+
+## Preparation branch handoff — 2026-12-10
+
+Resume on `immich/prepare-deployment`. Step 5 is in progress. Keep this branch
+off main until the owner requests step 6 after step 5 passes. See the
+[step 5 acceptance criteria](immich.md#step-5--prepare-the-complete-immich-deployment-without-releasing-it).
+
+### Verified and committed inputs
+
+- Rechecked the node Ready, photos PV Available, no Immich pods or claims, and
+  77.44 GiB of current root headroom. Proxmox maps VM 103's disk to the pve VG
+  on non-rotating nvme0n1. Keep the PostgreSQL image's SSD profile.
+- GitHub latest stable still reported v3.4.2. The four registry indexes matched
+  the [step 1 digests, fixed Compose/chart and compatibility evidence](immich-step-1.md#selected-immutable-release-baseline);
+  each contained linux/amd64. The release API spec is available at
+  [the pinned source](https://github.com/immich-app/immich/blob/b6b4b80df113656bfa4872cab31c7319e89438a9/open-api/immich-openapi-specs.json).
+- Owner mounted the backups share and entered the age passphrase privately.
+  The October inventory lacked the renewed active cert. The full three-key
+  export was encrypted and verified from the NAS. NAS decryption matched
+  the export, live controller validation and offline harmless secret recovery
+  passed. The previous backup remains. Use NAS inventory beside
+  `sealed-secrets-keys-2026-12-10T191743Z.yaml.age` in the
+  [recorded backup directory](../infrastructure/node-main/system.md#recovery-sources).
+  Ciphertext SHA-256 `25a8519f8d682e6fc3328a021d5189ac1857061b3297201f05bb91053d71ec39`.
+  No controller key was replaced. The new strict-scoped database SealedSecret
+  validated with the live controller. Reuse committed ciphertext.
+- Added the Immich overlay, four Recreate deployments/services, internal
+  metrics ports, HTTP ingress, three protected claims, bounded resources and
+  hashed file configuration. Added two scrape jobs and expected-target
+  expressions on this branch. Added Renovate grouping and policy exception.
+- Both production overlays rendered and passed `kubectl apply --dry-run=server
+  -k <overlay>`. Inspected the rendered photos PV selection, storage classes
+  and confirmation annotations. Live namespace still had no pods or claims.
+  Production monitoring, application workloads and Argo were untouched.
+  The unrelated local edit to plans/nut-incidents.md is outside the checkpoint.
+
+### Remaining work in step 5
+
+1. Review the rendered resources against the selected release and plan,
+   especially config-file merge/schema semantics, job controls, PostgreSQL
+   readiness/initialization and metrics exposure. Confirm four pins in final
+   rendered YAML. Verify Prometheus configuration and all changed PromQL.
+2. Finish Grafana application telemetry panels for API performance and worker
+   processing using verified source series. Inspect actual series after release.
+   Use [the release monitoring reference](https://github.com/immich-app/immich/blob/b6b4b80df113656bfa4872cab31c7319e89438a9/docs/docs/features/monitoring.md).
+3. Validate Renovate config, rule precedence and real Kubernetes manager
+   extraction for all four repositories including the compound database tag.
+   A temporary local validator installation needs a compatible Node runtime.
+   No successful extraction or hosted scan is claimed.
+4. Write ns-immich/README.md and system.md. Cover setup, mobile onboarding,
+   supported idempotent account/label management, backup, updates and disaster
+   recovery. The pinned API exposes POST /api/jobs with name backup-database,
+   GET /api/admin/database-backups and PUT /api/admin/users/{id} (storageLabel).
+   Confirm permissions, behavior and account privacy. Reconcile root README,
+   setup.MD, Argo recovery, monitoring, TODO and the staged update runbook.
+5. Review the complete branch diff and documentation links, repeat dry-runs,
+   verify live deployment boundary, then mark the step complete and push a
+   final checkpoint. Runtime checks and any merge to main belong to later steps.
