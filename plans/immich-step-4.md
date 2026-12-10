@@ -1,6 +1,6 @@
 # Step 4 — Photos NFS preparation and validation
 
-Waiting on UniFi Drive settings, 2026-12-10. Work on main resumed from
+Completed 2026-12-10. Work on main resumed from
 `9bc4551`. The K3s node was Ready. All eleven PVs were Bound, including the
 existing media NFS volume. There was no Immich namespace or photos PV.
 
@@ -14,7 +14,8 @@ an internal path ending in `/.unifi-drive/photos/.data`. The owner identified
 The owner's UniFi screenshot showed NFSv3 enabled and synchronous writes for
 K3s, with Read-Write and Collaborative Mode on photos. Its separate command
 example selector was on v4. The owner estimated about 4 TB free across the NAS.
-A photos quota is unverified. Check the Shared Drive setting and pool headroom
+The owner confirmed photos has no quota and shares Storage Pool 1 with media,
+proxmox and backups. Check the Shared Drive setting and pool headroom
 in UniFi Drive before import or growth. NFS can report pool capacity even when
 a share quota is enforced. See the [UniFi NFS guide](https://help.ui.com/hc/en-us/articles/26277250895895-Accessing-Your-UniFi-Drive-from-Linux-Desktop-Using-NFS).
 
@@ -35,13 +36,16 @@ expected marker from the remounted claim. NAS file ownership appeared as
 977:988 with mode 0644. Both test Pods have been removed. No media resources
 or applications were changed.
 
-## Safe resume point
+## Final checks
 
-The owner can now inspect `photos/immich-storage-check-20261210/verified.txt`
-through UniFi Drive or SMB. Await that confirmation, the photos quota check
-and removal of the retired .101 connection. Recheck the advertised clients.
-After browsing confirmation, mount the temporary claim again and remove only
-the verified marker and its empty directory. Delete the temporary Pod and
-claim. Verify the Retain PV's test claim UID before clearing the stale claimRef,
-then confirm the PV is Available with no claimRef and no test resources remain.
-The separate 32 GiB root filesystem prerequisite is due before step 5.
+The owner browsed the marker and confirmed its second line. A cleanup Pod
+verified the contents, removed only the test file and its empty directory, and
+confirmed the directory was gone. After deleting that Pod and the temporary
+claim, verified the PV reached Released. A JSON Patch tested the deleted claim
+UID before removing its claimRef. The PV then reached Available with no
+claimRef. No Pods or PVCs remained in the Immich namespace.
+
+A fresh `showmount -e 192.168.1.32` listed only `192.168.30.103` for photos
+after the owner removed the retired client. This completes step 4.
+The next numbered step is deployment preparation on a non-deploying branch,
+after the separate 32 GiB root filesystem prerequisite.

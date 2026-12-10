@@ -69,7 +69,9 @@
 
 - For the planned Immich deployment, the owner confirmed on 2026-11-06 that
   UNAS Pro has a new empty Shared Drive named `photos`, intended for photo
-  storage. Verify its supported client path and permissions during
+  storage. On 2026-12-10 the owner confirmed that photos has no share quota
+  and shares Storage Pool 1 with media, proxmox and backups. See the verified
+  client path and permissions in
   [storage preparation](../../plans/immich-step-4.md). The owner wants easy
   growth and is willing to add NAS drives
   when physical capacity requires it. See the
