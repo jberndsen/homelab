@@ -24,7 +24,7 @@ spec:
 
       containers:
         - name: prowlarr
-          image: lscr.io/linuxserver/prowlarr@sha256:45117ba8439e2337a92ffe38a451a4dafc0be771754d05d88cdf102419d09646
+          image: lscr.io/linuxserver/prowlarr@sha256:425932f2e287921add8ce5378730de5120e4375f697006d948f1cd6abc209f67
           imagePullPolicy: IfNotPresent
 
           env:
