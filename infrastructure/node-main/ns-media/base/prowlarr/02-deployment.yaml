@@ -24,6 +24,13 @@ spec:
 
       containers:
         - name: prowlarr
+          resources:
+            requests:
+              cpu: "50m"
+              memory: 256Mi
+            limits:
+              cpu: "500m"
+              memory: 512Mi
           image: lscr.io/linuxserver/prowlarr@sha256:45117ba8439e2337a92ffe38a451a4dafc0be771754d05d88cdf102419d09646
           imagePullPolicy: IfNotPresent
 
