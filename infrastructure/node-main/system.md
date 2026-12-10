@@ -69,9 +69,9 @@
 
 - For the planned Immich deployment, the owner confirmed on 2026-11-06 that
   UNAS Pro has a new empty Shared Drive named `photos`, intended for photo
-  storage. Its NFS export has not yet been configured; confirm its supported
-  export mechanism, path and permissions rather than reusing media-share
-  assumptions. The owner wants easy growth and is willing to add NAS drives
+  storage. Verify its supported client path and permissions during
+  [storage preparation](../../plans/immich-step-4.md). The owner wants easy
+  growth and is willing to add NAS drives
   when physical capacity requires it. See the
   [Immich implementation handoff](../../plans/immich.md) for agreed scope and
   setup verification steps.

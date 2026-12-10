@@ -217,7 +217,8 @@ step in the next session. Do not mark it complete merely to reach a clean stop.
 - The owner estimates approximately 200 GB of combined iCloud usage, mostly
   photos. Treat this as a sizing estimate, not a measured photo-library size.
 - Use the new empty Shared Drive named `photos` on the UNAS Pro for Immich
-  photo storage. NFS is not configured yet. This is a separate export from the
+  photo storage. The [step 4 inspection](immich-step-4.md) found an advertised
+  photos export. This is a separate export from the
   existing media share; do not infer its path or permissions from that share.
 - Include owner-guided UNAS NFS configuration, confirmed export path and
   permissions, client access restrictions, and read/write/remount tests from
