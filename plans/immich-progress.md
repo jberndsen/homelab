@@ -4,7 +4,8 @@ This ledger is the execution checkpoint for [the Immich plan](immich.md).
 Read that plan's clean-session execution contract before changing status.
 
 Status: steps 1 through 4 complete. The separate storage maintenance is complete.
-Next numbered step: **5 — Deployment preparation on a non-deploying branch**.
+Step 5 is in progress on `immich/prepare-deployment`. Resume from the
+[preparation branch handoff](immich-step-5.md#preparation-branch-handoff--2026-12-10).
 Last execution update: 2026-12-10.
 
 ## Step status
@@ -15,7 +16,7 @@ Last execution update: 2026-12-10.
 | 2 | Resource-allocation and headroom visibility | complete | [Execution evidence](immich-step-2.md) |
 | 3 | Media resource settings and validation | complete | [Execution evidence](immich-step-3.md) |
 | 4 | Photos NFS preparation and validation | complete | [Photos mount, browsing and cleanup evidence](immich-step-4.md) |
-| 5 | Complete deployment preparation on a non-deploying branch | pending | [Storage prerequisite check](immich-step-5.md) |
+| 5 | Complete deployment preparation on a non-deploying branch | in progress | [Preparation evidence and remaining work](immich-step-5.md) |
 | 6 | Release Immich and verify infrastructure | pending | — |
 | 7 | Phone samples, native backup and playback coexistence | pending | — |
 | 8 | Repository audit and owner handoff | pending | — |
@@ -29,7 +30,7 @@ only when that step's acceptance is satisfied and durable evidence is recorded.
 Step 4 is complete on main. Bootstrap commit `91b70a7` added the dedicated
 namespace and Retain PV. Final verification commit `95219b5` records owner
 browsing, K3s as the only advertised photos client, and cleanup. The PV is
-Available with no claimRef. See [step 4 evidence](immich-step-4.md). The [root filesystem increase](immich-root-growth.md) is complete. Resume at step 5 on a preparation branch.
+Available with no claimRef. See [step 4 evidence](immich-step-4.md). The [root filesystem increase](immich-root-growth.md) is complete. Deployment preparation is under way on the branch named above.
 
 ## 2026-12-10 — step 3 complete
 
