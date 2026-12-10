@@ -3,7 +3,7 @@
 This ledger is the execution checkpoint for [the Immich plan](immich.md).
 Read that plan's clean-session execution contract before changing status.
 
-Status: steps 1 through 4 complete; storage prerequisite remains a separate task.
+Status: steps 1 through 4 complete. Step 5 is waiting for storage maintenance.
 Next numbered step: **5 — Deployment preparation on a non-deploying branch**,
 after the separate 32 GiB root filesystem increase.
 Last execution update: 2026-12-10.
@@ -16,7 +16,7 @@ Last execution update: 2026-12-10.
 | 2 | Resource-allocation and headroom visibility | complete | [Execution evidence](immich-step-2.md) |
 | 3 | Media resource settings and validation | complete | [Execution evidence](immich-step-3.md) |
 | 4 | Photos NFS preparation and validation | complete | [Photos mount, browsing and cleanup evidence](immich-step-4.md) |
-| 5 | Complete deployment preparation on a non-deploying branch | pending | — |
+| 5 | Complete deployment preparation on a non-deploying branch | waiting | [Storage prerequisite check](immich-step-5.md) |
 | 6 | Release Immich and verify infrastructure | pending | — |
 | 7 | Phone samples, native backup and playback coexistence | pending | — |
 | 8 | Repository audit and owner handoff | pending | — |
