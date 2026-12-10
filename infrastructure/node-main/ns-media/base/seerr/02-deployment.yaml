@@ -48,6 +48,13 @@ spec:
 
       containers:
         - name: seerr
+          resources:
+            requests:
+              cpu: "50m"
+              memory: 320Mi
+            limits:
+              cpu: "500m"
+              memory: 640Mi
           # Seerr v3.2.0.
           image: ghcr.io/seerr-team/seerr@sha256:aadee014b40e28cf9aa4928bc9d1183a6eb08f8c44d543cddc9efdcb16549be2
           imagePullPolicy: IfNotPresent
