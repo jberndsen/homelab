@@ -1,7 +1,7 @@
 # Home Assistant stability and follow-ups
 
 Status: **updates and integration repairs completed; validation and follow-ups remain**.
-Latest recorded HA inspection: 2026-10-23. Reinspect live state before acting;
+Latest recorded HA inspection: 2026-12-11. Reinspect live state before acting;
 this document is not evidence of current versions, backup retention or health.
 
 Retain HAOS VM 102, its data and Servers VLAN 30 placement. Do not reinstall.
@@ -9,6 +9,18 @@ Owner decisions are in [the HA system record](../infrastructure/node-main/home-a
 update/recovery procedures are in [HA operations](../infrastructure/node-main/home-assistant/README.md).
 Monitoring remains a separate [owner-executed teaching plan](HA-prometheus-connection.md).
 This document does not authorize running that lesson or changing production.
+
+## Core security update — December 11, 2026
+
+Core updated from `2026.11.0` to `2026.12.1`, verified in Settings → About.
+Settings → System → Updates initially showed no updates. Selecting **Check for
+updates** surfaced Core and Supervisor `2026.12.2`. The owner subsequently
+confirmed the updates succeeded. The [Core patch](https://github.com/home-assistant/core/releases/tag/2026.12.2)
+replaced orjson, addressing the security warning shown in Repairs.
+
+Automatic backup was enabled for the first update. The owner confirmed checking
+the off-VM backup, clearance of the orjson Repair, P1 and Enphase readings, Hue
+operation and startup logs after the update.
 
 ## Completed work — October 22–23, 2026
 
@@ -44,10 +56,9 @@ This document does not authorize running that lesson or changing production.
 
 ## Remaining work
 
-1. Complete the **post-HAOS-update smoke check**, which was not recorded:
-   P1 power freshness/counter continuity, Envoy daily/current production, Hue
-   control and feedback, Repairs and logs since reboot. Check the next overnight
-   boundary after P1 migration. Do not report these as already tested.
+1. Check historical P1 counter continuity across the first overnight boundary
+   after the October migration. The December device checks cover current
+   operation. The immediate October post-reboot checks were not recorded.
 2. Investigate P1 power-failure diagnostics separately, as requested by the owner.
    October 23 counters were 8 power failures and 7 long failures, unchanged by
    authentication migration; voltage sags by phase were 2/1/2 and swells 2/2/3.
