@@ -51,7 +51,7 @@ spec:
             limits:
               cpu: "1"
               memory: 768Mi
-          image: lscr.io/linuxserver/transmission@sha256:5baf08cd73a566699f35baad3c4a84ba7d7057220566c5fb29969bf2292dc2ff
+          image: lscr.io/linuxserver/transmission@sha256:1e4550fd5a2ad828a77b80f7ebdebf1d28d1b442f6047a9dd4c307e4a3666a2a
           imagePullPolicy: IfNotPresent
 
           env:
