@@ -4,7 +4,7 @@ This ledger is the execution checkpoint for [the Immich plan](immich.md).
 Read that plan's clean-session execution contract before changing status.
 
 Status: steps 1 through 6 complete. The separate storage maintenance is complete.
-Step 7 is pending. Resume from updated main.
+Step 7 is waiting for phone and playback evidence. Resume from updated main.
 Last execution update: 2026-12-22.
 
 ## Step status
@@ -17,7 +17,7 @@ Last execution update: 2026-12-22.
 | 4 | Photos NFS preparation and validation | complete | [Photos mount, browsing and cleanup evidence](immich-step-4.md) |
 | 5 | Complete deployment preparation on a non-deploying branch | complete | [Preparation evidence](immich-step-5.md) |
 | 6 | Release Immich and verify infrastructure | complete | [Release evidence](immich-step-6.md) |
-| 7 | Phone samples, native backup and playback coexistence | pending | — |
+| 7 | Phone samples, native backup and playback coexistence | waiting | [Resume and dump evidence](immich-step-7.md) |
 | 8 | Repository audit and owner handoff | pending | — |
 
 Allowed statuses: pending, in progress, waiting, complete. A later session
@@ -26,17 +26,21 @@ only when that step's acceptance is satisfied and durable evidence is recorded.
 
 ## Current checkpoint — 2026-12-22
 
+[Step 7 waiting](immich-step-7.md) on main after step 6 completion
+`e244fed`. Native dump created once and verified via NFS and SMB.
+No rollout, configuration, NAS policy or account change. No PR or private
+temporary inputs. Resume step 7 only with the owner’s iPhone sample and
+Jellyfin results. One stream available. Full import stays off. Step 8
+(repository audit and owner handoff) has not begun.
+
+## Step 6 checkpoint — 2026-12-22
+
 [Step 6 complete](immich-step-6.md). Merged upstream at `a73054b`, released
 `6b98890`, checkpointed `2a738d9`, corrected Grafana in `eb7e6ba`. All on
 main and `immich/prepare-deployment` via fast-forward without a PR.
 The subsequent ledger commit records completion. Owner claimed admin.
 Personal storage label saved and verified before uploads. No NAS policy
 changes. No private inputs or temporary files needed on resume.
-
-Next request starts [step 7](immich.md#step-7--validate-phone-samples-native-backups-and-playback-coexistence)
-only. Coordinate disposable phone samples with owner. Verify real queue
-series during processing, storage layout, remount persistence, native dump
-and playback coexistence. Keep full-library backup disabled. No restore tested.
 
 ## Step 5 checkpoint — 2026-12-22
 
