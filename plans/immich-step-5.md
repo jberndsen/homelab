@@ -86,3 +86,29 @@ Only server and ML v3.4.2 received “Immich application release”. Valkey 9.1.
 and PostgreSQL 17-vectorchord1.5.0-pgvector0.8.7 remained ungrouped. The
 PostgreSQL filter accepted the current tag and rejected its PG18 equivalent.
 Automerge was false throughout. Hosted scan pending after release.
+
+## Immich v4.0.1 — 2026-12-22
+
+Owner requested latest stable. GitHub latest and [release notes](https://github.com/immich-app/immich/releases/tag/v4.0.1)
+identified v4.0.1 (December 21). This supersedes the v3 application pair and
+source references above. Fresh preparation only, no existing database or
+library to back up or migrate. Reviewed [v4 migration](https://immich.app/blog/v4-migration),
+[pinned Compose](https://github.com/immich-app/immich/blob/276e3c4d6ad2090ae82fbd530a3cef6912ecae1a/docker/docker-compose.yml)
+and [OpenAPI](https://github.com/immich-app/immich/blob/276e3c4d6ad2090ae82fbd530a3cef6912ecae1a/open-api/immich-openapi-specs.json).
+
+- Hashed GHCR indexes, selected linux/amd64 and checked both image revision
+  labels against commit `276e3c4d6ad2090ae82fbd530a3cef6912ecae1a`.
+  Rendered server digest `sha256:f77527b0defb6cb2a031913d654664096258383d80888cae77c15661b9593907`
+  and ML `sha256:0d8d2f2fcb6da353f4b1ed033300f96748b4a22153bea0d7c47f95053637ccc5`.
+  Repeated Renovate extraction and rule checks successfully. Both remain grouped.
+- Compose uses PG19, optional in v4. Keep reviewed PG17 and VectorChord 1.5.0
+  (minimum 0.4) and independent Valkey 9 pin. Revisit PG before v5.
+  Give server /cache a separate disk-backed 2 GiB emptyDir for disposable
+  downloads. Watch root usage and re-downloads on pod replacement. ML needs
+  outbound access for v2 models. Require v3 or v4 mobile for this server.
+- Removed obsolete backup.beta. Checked configured keys, leaf types and integer
+  minima against AdminConfigDto. V4 layers file settings over database settings,
+  leaving unspecified fields editable. Confirm effective settings at release.
+  Server dry-run passed again. No deployments, pods or PVCs in immich.
+- Resume remaining items 1 and 2 **using v4 sources**, including chart comparison,
+  config loading, probes and metrics. Then items 4 and 5. Item 3 done.

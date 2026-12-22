@@ -1,6 +1,5 @@
 {
   "backup": {
-    "beta": false,
     "database": {
       "enabled": true,
       "cronExpression": "0 2 * * *",

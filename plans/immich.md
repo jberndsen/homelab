@@ -1,6 +1,6 @@
 # Immich implementation handoff
 
-Status: steps 1 through 4 complete as of 2026-12-10. The separate 32 GiB
+Status: steps 1 through 4 complete. Step 5 is preparing [v4.0.1](immich-step-5.md#immich-v401--2026-12-22). The separate 32 GiB
 root filesystem increase is [complete](immich-root-growth.md). See the
 [progress ledger](immich-progress.md) and [photos storage validation](immich-step-4.md).
 Planning date: 2026-11-06. No workloads or NAS settings were changed during
@@ -105,8 +105,9 @@ step in the next session. Do not mark it complete merely to reach a clean stop.
   password recovery without relying on email delivery.
 - Everything supported through code should be managed through code. Use
   Git-managed system configuration rather than UI configuration, including
-  backups, storage template, timezone and enabled features. The owner accepts
-  that IMMICH_CONFIG_FILE disables system-setting edits in the web UI. Use
+  backups, storage template, timezone and enabled features. In v4,
+  IMMICH_CONFIG_FILE locks only specified fields. Leave other UI settings
+  alone and review database overrides after recovery. Use
   supported automation for account/storage-label configuration where practical,
   with private inputs and idempotent behavior; document unavoidable UI/iOS/NAS
   steps. Never commit plaintext credentials, tokens, account exports or photos.
