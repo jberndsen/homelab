@@ -11,7 +11,7 @@
 3. Plan how to reinstall the second node with Proxmox and use it for cluster
    capacity or backup.
 4. Complete [Home Assistant validation and follow-ups](home-assistant-stability.md):
-   post-update smoke checks, P1 diagnostics, Hue IoT migration and recovery.
+   P1 counter continuity and diagnostics, Hue IoT migration and recovery.
    Preserve the existing installation; resume metrics through the separate
    [owner-led Prometheus teaching plan](HA-prometheus-connection.md).
 5. Consider free security scanning alongside Renovate:

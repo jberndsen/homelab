@@ -1,4 +1,4 @@
-# NUT incident evidence — October 2026
+# NUT incident evidence — October–November 2026
 
 Historical evidence, not current installation instructions. The stale-CAL fix
 was installed on 2026-11-05; see
@@ -160,6 +160,45 @@ loss. Existing conservative behavior after lost communication while genuinely
 on battery remains. UPS communication-loss cause and automatic physical restart
 remain separate unresolved issues, not blockers or extra projects for this fix.
 
+
+## November 5 shutdown and November 7 inspection
+
+Read-only Proxmox journal and UniFi UI inspection on November 7 found the
+following (Europe/Amsterdam, CET / UTC+01:00):
+
+- November 3, 02:52:27–37: NUT reported on battery/calibration, then line power.
+- November 5, 03:55:55: UPS communication failed. The old monitor logged
+  `was last known to be calibrating and currently is not communicating,
+  assuming dead`, then automatic power-fail shutdown. Shutdown was scheduled
+  at 03:56:00; the journal reached poweroff and filesystem sync at 03:57:47.
+  No fresh on-battery/low-battery event preceded this in the examined sequence.
+- Proxmox booted at 09:58:28, before the already-recorded NUT fix installation
+  at 10:09. This shutdown therefore predates the fix. Physical restart action
+  remains unconfirmed. Current boot ID: `07ae13fe2c9d40a582c91912a1cedfb7`.
+- UniFi recorded gateway update to 5.1.35 on November 5 at 04:03:20; its
+  displayed uptime on November 7 was approximately 2 days 16 hours. This
+  supports an update-related gateway restart, not proof of mains failure.
+  The nearby timestamp alone does not establish why the direct UPS connection
+  failed before Proxmox shut down.
+- November 7: NUT lost communication at 03:00:14 and recovered at 03:00:21,
+  then lost communication at 03:00:55 and recovered at 03:01:01. UniFi recorded
+  UPS firmware update to 1.6.9 at 03:00:56. The close correlation supports an
+  update-related interruption for these events; no host shutdown followed.
+  This does not establish the cause of earlier communication failures.
+- Inspection confirmed fixed `nut-client 2.8.1-5+deb13u1`, both VMs running,
+  no failed host units, K3s Ready, all running Pods ready, three Argo apps
+  Healthy/Synced, all eleven PVCs bound and five Prometheus targets up.
+- Short Proxmox ping checks to gateway, UPS and NAS each returned 3/3 replies
+  below 1 ms. Physical NIC counters showed zero RX/TX errors, 6,975 RX drops
+  across roughly 46 million received packets; this snapshot does not explain
+  the drops. VM receive-error increase over the queried two days was zero.
+- NAS UI showed Storage Pool 1 and HDD 2 repairing, with current protection
+  shown as none and target RAID 5. The cause and the owner's reported roughly
+  20-day NAS uptime remain unverified; its log page did not render after reload.
+  Do not infer an outage or disk failure from the rebuild display alone.
+
+No live configuration changes, failure simulations or playback/restore tests
+were performed. Runtime checks above are dated evidence, not health guarantees.
 
 ## Separate unresolved findings
 

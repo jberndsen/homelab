@@ -1,5 +1,9 @@
 # Step 5 — Deployment preparation
 
+**Complete on 2026-12-22.** See the [current ledger](immich-progress.md#current-checkpoint--2026-12-22).
+Earlier checkpoints below are historical. The v4 release and monitoring
+sections record the final selection and validation.
+
 ## 2026-12-10 prerequisite check
 
 At checkpoint `3232ec4`, step 5 was waiting at the [root filesystem prerequisite](immich.md#local-filesystem-prerequisite-before-step-5).
@@ -48,26 +52,8 @@ off main until the owner requests step 6 after step 5 passes. See the
 
 ### Remaining work in step 5
 
-1. Review the rendered resources against the selected release and plan,
-   especially config-file merge/schema semantics, job controls, PostgreSQL
-   readiness/initialization and metrics exposure. Confirm four pins in final
-   rendered YAML. Verify Prometheus configuration and all changed PromQL.
-2. Finish Grafana application telemetry panels for API performance and worker
-   processing using verified source series. Inspect actual series after release.
-   Use [the release monitoring reference](https://github.com/immich-app/immich/blob/b6b4b80df113656bfa4872cab31c7319e89438a9/docs/docs/features/monitoring.md).
-3. Completed December 22 (see below). Original task: validate Renovate config, rule precedence and real Kubernetes manager
-   extraction for all four repositories including the compound database tag.
-   A temporary local validator installation needs a compatible Node runtime.
-   No successful extraction or hosted scan is claimed.
-4. Operations draft and system record added December 22. Finish automation and review. Cover setup, mobile onboarding,
-   supported idempotent account/label management, backup, updates and disaster
-   recovery. The v4 API exposes POST /api/jobs with name backup-database,
-   GET /api/admin/database-backups and PATCH /api/admin/users/{id} (storageLabel).
-   Confirm permissions, behavior and account privacy. Reconcile root README,
-   setup.MD, Argo recovery, monitoring, TODO and the staged update runbook.
-5. Review the complete branch diff and documentation links, repeat dry-runs,
-   verify live deployment boundary, then mark the step complete and push a
-   final checkpoint. Runtime checks and any merge to main belong to later steps.
+The December 10 checklist was completed on December 22. See validation,
+release, monitoring and account evidence below.
 
 ## Validation checkpoint — 2026-12-22
 
@@ -110,8 +96,7 @@ and [OpenAPI](https://github.com/immich-app/immich/blob/276e3c4d6ad2090ae82fbd53
   minima against AdminConfigDto. V4 layers file settings over database settings,
   leaving unspecified fields editable. Confirm effective settings at release.
   Server dry-run passed again. No deployments, pods or PVCs in immich.
-- Resume remaining items 1 and 2 **using v4 sources**, including chart comparison,
-  config loading, probes and metrics. Then items 4 and 5. Item 3 done.
+- Subsequent checks below use the v4 sources.
 
 ## V4 monitoring and probe review
 
@@ -162,3 +147,14 @@ recovery, monitoring, update and TODO guidance. Verify real account behavior,
 admin claim and effective settings in step 6 with the owner present. Check
 WebSockets, large video, original retrieval, queue work and real dumps during
 runtime validation. Recovery is untested.
+
+
+### Final branch review
+
+Implementation `0312f1d` on `immich/prepare-deployment`. Incorporated main
+`378349f` into preparation only. Both conflicting Immich records on main
+matched `ba35b33` exactly, so retained the newer preparation evidence.
+Reviewed scope against main, local links, whitespace and rendered selectors,
+ports, four Recreate deployments, digest formats, absence of plaintext Secret
+objects, three protected claims and protected SealedSecret. No unrelated
+changes to Home Assistant or NUT in the deploying diff. No merge to main.

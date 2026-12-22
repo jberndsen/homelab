@@ -3,9 +3,8 @@
 This ledger is the execution checkpoint for [the Immich plan](immich.md).
 Read that plan's clean-session execution contract before changing status.
 
-Status: steps 1 through 4 complete. The separate storage maintenance is complete.
-Step 5 is in progress on `immich/prepare-deployment`. Resume from the
-[v4 checkpoint](immich-step-5.md#immich-v401--2026-12-22).
+Status: steps 1 through 5 complete. The separate storage maintenance is complete.
+Step 6 is pending. Start on `immich/prepare-deployment` at the checkpoint below.
 Last execution update: 2026-12-22.
 
 ## Step status
@@ -16,7 +15,7 @@ Last execution update: 2026-12-22.
 | 2 | Resource-allocation and headroom visibility | complete | [Execution evidence](immich-step-2.md) |
 | 3 | Media resource settings and validation | complete | [Execution evidence](immich-step-3.md) |
 | 4 | Photos NFS preparation and validation | complete | [Photos mount, browsing and cleanup evidence](immich-step-4.md) |
-| 5 | Complete deployment preparation on a non-deploying branch | in progress | [Preparation evidence and remaining work](immich-step-5.md) |
+| 5 | Complete deployment preparation on a non-deploying branch | complete | [Preparation evidence](immich-step-5.md) |
 | 6 | Release Immich and verify infrastructure | pending | — |
 | 7 | Phone samples, native backup and playback coexistence | pending | — |
 | 8 | Repository audit and owner handoff | pending | — |
@@ -27,15 +26,19 @@ only when that step's acceptance is satisfied and durable evidence is recorded.
 
 ## Current checkpoint — 2026-12-22
 
-Step 5 only. Continue on `immich/prepare-deployment`. Validation `3480395`,
-v4.0.1 implementation `dc8798f`, subsequent ledger commit includes the
-[operations draft](../infrastructure/node-main/ns-immich/README.md).
-No merge, deployment, NAS change or owner action. Renovate local checks done.
-Resume with v4 config, chart, probes and metrics review (items 1–2 in
-[remaining work](immich-step-5.md#remaining-work-in-step-5)). Use the pinned
-v4 sources, ignoring old v3 temporary files. Then finish account automation,
-cross-repository docs and update runbook, final review and checks (4–5).
-Keep step 6 release and infrastructure verification pending.
+Step 5 complete on `immich/prepare-deployment`. Preparation `ba35b33`,
+Renovate `3480395`, v4.0.1 `dc8798f`, operations `5ad0e90`, final implementation
+`0312f1d`. The subsequent merge checkpoint includes main `378349f` and this
+ledger. Identify its exact tip with `git rev-parse origin/immich/prepare-deployment`.
+[Validation and cached inputs](immich-step-5.md#v4-monitoring-and-probe-review)
+cover both server dry-runs, PromQL, account tests and pending runtime checks.
+No deployment, PR, NAS changes or live accounts. No uncommitted work required.
+
+On next request begin [step 6](immich.md#step-6--release-immich-and-verify-infrastructure-operation).
+Review the branch against current main and check live prerequisites. Reuse
+the pinned v4 evidence. Confirm owner availability to claim the first admin
+privately immediately on release **before** making the installation reachable.
+Keep bulk uploads disabled. No runtime tests or restore success claimed.
 
 ## Previous checkpoint — 2026-12-10
 
