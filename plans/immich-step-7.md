@@ -111,11 +111,25 @@ originals were available. Full binary comparisons against the SMB library
 files passed for both (Python filecmp.cmp with shallow=False). This result
 covers those two samples only.
 
+## Independent deletion passed
+
+Owner confirmed the disposable photo remained accessible after deleting
+it from Apple Photos and refreshing Immich in the browser. All ten sample
+files with readable capture dates matched their year/month directories
+over SMB. None crossed a UTC day boundary.
+
 ## Resume step 7 only
 
-Ask one question at a time. Next check independent deletion of one verified
-disposable sample from Apple Photos, keeping Recently Deleted intact.
-Verify retrieval in the Immich web client. Date boundaries and filename
-collisions remain to check.
+Chrome was in active use. No fixture selected or uploaded. When available,
+use the signed-in Immich web client to upload the two disposable JPEGs in
+`tmp/step7/{a,b}/immich-step7-check.jpg` separately. If missing, use two
+different test patterns with this identical filename and set both using
+`exiftool -DateTimeOriginal='2026:03:01 00:15:00' -OffsetTimeOriginal='+01:00'`.
+Ensure both are absent before retrying. Check for two distinct intact files
+by comparing bytes on SMB in the same person's 2026/03 directory (February
+in UTC), and verify local date in the timeline. Move only the verified
+fixtures to Immich trash via the UI. Never empty trash or edit NAS files.
+Check video queue metrics and final service health before closing step 7.
+Ask one question at a time.
 See [sample checks](immich.md#acceptance-and-owner-checklists).
 Do not repeat dump, playback or remount. Full import stays off. VPN unverified.

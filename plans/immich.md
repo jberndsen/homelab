@@ -1,6 +1,6 @@
 # Immich implementation handoff
 
-Status: steps 1 through 6 complete. [Step 6](immich-step-6.md) released [v4.0.1](immich-step-5.md#immich-v401--2026-12-22). [Step 7](immich-step-7.md) waiting for remaining sample checks. The separate 32 GiB
+Status: steps 1 through 6 complete. [Step 6](immich-step-6.md) released [v4.0.1](immich-step-5.md#immich-v401--2026-12-22). [Step 7](immich-step-7.md) waiting for browser access to finish sample checks. The separate 32 GiB
 root filesystem increase is [complete](immich-root-growth.md). See the
 [progress ledger](immich-progress.md) and [photos storage validation](immich-step-4.md).
 Planning date: 2026-11-06. No workloads or NAS settings were changed during
