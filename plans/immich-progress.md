@@ -3,8 +3,8 @@
 This ledger is the execution checkpoint for [the Immich plan](immich.md).
 Read that plan's clean-session execution contract before changing status.
 
-Status: steps 1 through 5 complete. The separate storage maintenance is complete.
-Step 6 is in progress. Resume on `immich/prepare-deployment` at the checkpoint below.
+Status: steps 1 through 6 complete. The separate storage maintenance is complete.
+Step 7 is pending. Resume from updated main.
 Last execution update: 2026-12-22.
 
 ## Step status
@@ -16,7 +16,7 @@ Last execution update: 2026-12-22.
 | 3 | Media resource settings and validation | complete | [Execution evidence](immich-step-3.md) |
 | 4 | Photos NFS preparation and validation | complete | [Photos mount, browsing and cleanup evidence](immich-step-4.md) |
 | 5 | Complete deployment preparation on a non-deploying branch | complete | [Preparation evidence](immich-step-5.md) |
-| 6 | Release Immich and verify infrastructure | in progress | [Release evidence](immich-step-6.md) |
+| 6 | Release Immich and verify infrastructure | complete | [Release evidence](immich-step-6.md) |
 | 7 | Phone samples, native backup and playback coexistence | pending | — |
 | 8 | Repository audit and owner handoff | pending | — |
 
@@ -26,8 +26,17 @@ only when that step's acceptance is satisfied and durable evidence is recorded.
 
 ## Current checkpoint — 2026-12-22
 
-Step 6 preflight passed at merge `a73054b`. Released `6b98890` to main with owner present. Check [release state and resume instructions](immich-step-6.md)
-and remote main before any push. Keep uploads disabled.
+[Step 6 complete](immich-step-6.md). Merged upstream at `a73054b`, released
+`6b98890`, checkpointed `2a738d9`, corrected Grafana in `eb7e6ba`. All on
+main and `immich/prepare-deployment` via fast-forward without a PR.
+The subsequent ledger commit records completion. Owner claimed admin.
+Personal storage label saved and verified before uploads. No NAS policy
+changes. No private inputs or temporary files needed on resume.
+
+Next request starts [step 7](immich.md#step-7--validate-phone-samples-native-backups-and-playback-coexistence)
+only. Coordinate disposable phone samples with owner. Verify real queue
+series during processing, storage layout, remount persistence, native dump
+and playback coexistence. Keep full-library backup disabled. No restore tested.
 
 ## Step 5 checkpoint — 2026-12-22
 

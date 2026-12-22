@@ -47,7 +47,7 @@ to immich-photos-pv, confirmed NFS mount at /data, 10 GiB postgres-data and
   and no other IMMICH_CONFIG_ variables. Successful startup and the reviewed
   v4 layer order establish the file values override database defaults.
 - All eight Prometheus jobs up, both internal ports emitting histograms.
-  Registration and application series verification still pending at this check.
+  See post-registration series checks below.
 
 ## Monitoring correction
 
@@ -65,3 +65,18 @@ Owner confirmed private onboarding. /api/server/config reported initialized,
 one active admin and zero assets. WebSocket upgrade returned 101 on
 /api/socket.io/?EIO=4&transport=websocket. Saved the owner-selected personal
 storage label through the v4 user editor with success confirmation.
+A read-only aggregate verified the exact chosen label on the sole active
+admin and zero assets. No migration needed. No mobile uploads initiated.
+The private label stays in the account database.
+
+## Final verification
+
+Grafana rolled out successfully with grafana-dashboards-ch7k458k24 from
+`eb7e6ba`. All four Argo applications Synced/Healthy and four Immich pods
+Ready with zero restarts after 23 minutes. Step 6 complete on 2026-12-22.
+
+## Handoff
+
+Step 7 covers phone samples, actual queue series, NAS layout and persistence,
+native dump verification and simultaneous playback. Keep full import disabled.
+Recovery remains untested. No change to owner recovery policy or NAS settings.
