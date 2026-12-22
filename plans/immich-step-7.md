@@ -72,11 +72,16 @@ Owner confirmed Immich displays the intended Apple Photos edit on a
 separate test photo. Retention of the unedited source and edit history
 was not established.
 
+## Video playback passed
+
+Owner confirmed the uploaded short video played correctly with sound
+in the Immich web client.
+
 ## Resume step 7 only
 
-Ask one question at a time and wait for each answer. Next, check a short
-video in the sample album through the web client. Then check Live Photo
-motion, downloaded originals and resolution, capture dates and locations,
+Ask one question at a time and wait for each answer. Next check Live Photo
+motion in the web client. Then check downloaded originals and resolution,
+capture dates and locations,
 date boundaries, filename collisions and independent disposable deletion.
 See [sample checks](immich.md#acceptance-and-owner-checklists).
 Do not repeat dump, playback or remount. Full import stays off. VPN unverified.
