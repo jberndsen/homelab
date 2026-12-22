@@ -30,7 +30,7 @@ only when that step's acceptance is satisfied and durable evidence is recorded.
 `e244fed`. Dump checkpoint `0a8b4cd`. Native dump created once and verified via NFS and SMB.
 Phone reported success. Ten files verified before and after server Pod replacement.
 Owner accepted one smooth 4K HDR stream. No config or NAS policy changes.
-Sample evidence at `4d5f229`. Edited appearance passed. Next check a short video.
+Sample evidence at `4d5f229`. Edited appearance passed. Video with sound passed (`ba6b697`). Next check Live Photo motion.
 Resume step 7 only, one question at a time, waiting for each reply. Full import stays off. Step 8
 (repository audit and owner handoff) has not begun.
 
