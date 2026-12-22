@@ -3,19 +3,16 @@
 Use this document when the owner requests an Immich update. Read it together
 with AGENTS.md and the deployed application's operations documentation.
 
-Status: prepared during initial Immich planning; no Immich deployment exists
-yet from this work. The initial implementation must validate and complete the
-deployment-specific references below before marking this runbook ready. Do not
-use this document to install Immich or pretend an update has been tested.
-The implementation plan's step 8 owns finalizing this runbook. Its separate
-one-step-per-session contract applies to initial implementation, not a routine
-update requested through this document.
+**Ready for reviewed updates.** Checked against the installed v4.0.1
+deployment in [step 8](immich-step-8.md). No upgrade or restore was performed.
+If an automatic mobile update breaks compatibility, retain local copies,
+pause affected uploads and request a reviewed server update. Verify catch-up
+on each affected phone after compatibility is restored.
 
 ## Scope and prerequisites
 
 - Read [the implementation decisions](immich.md), relevant
-  infrastructure/**/system.md records, and the application's README under
-  infrastructure/node-main/ns-immich once installed.
+  infrastructure/**/system.md records, and [Immich operations](../infrastructure/node-main/ns-immich/README.md).
 - Read [Argo operations](../infrastructure/node-main/ns-argo/SETUP.md) and
   [monitoring operations](../infrastructure/node-main/ns-monitoring/README.md).
 - Use local kubectl with its configured context, starting with
@@ -112,11 +109,11 @@ backup verification, rollout/smoke evidence and remaining limitations. Do not
 claim recovery was tested unless it actually was; an isolated restore exercise
 is not part of routine updates by default.
 
-## Initial release references
+## Installed baseline and procedures
 
 Use [operations](../infrastructure/node-main/ns-immich/README.md) for
-[backup and preservation](../infrastructure/node-main/ns-immich/README.md#storage-monitoring-and-backups)
-and [smoke checks](../infrastructure/node-main/ns-immich/README.md#first-installation).
+[backup and preservation](../infrastructure/node-main/ns-immich/README.md#native-backup-and-preservation)
+and [smoke checks](../infrastructure/node-main/ns-immich/README.md#update-smoke-checks).
 The [production overlay](../infrastructure/node-main/ns-immich/overlays/prod/kustomization.yaml)
 uses [base manifests](../infrastructure/node-main/ns-immich/base) and
 [Git-managed config](../infrastructure/node-main/ns-immich/base/immich.json).
@@ -124,14 +121,12 @@ Deployment and Service names match in namespace immich: immich-server,
 immich-machine-learning, postgres and valkey. Compare with
 [initial v4.0.1 release and Compose](immich-step-5.md#immich-v401--2026-12-22)
 and [chart comparison](immich-step-5.md#v4-monitoring-and-probe-review).
-Local Renovate extraction and scoping passed. Verify hosted results after release.
-
-## Initial implementation must complete
-
-- Provide tested native-backup creation/status commands, backup location,
-  recovery-point preservation steps and smoke-test commands in that README;
-  link them here without duplicating conflicting instructions.
-- Mark this runbook ready only after reviewing it against the installed setup.
+Use [v4.0.1 Compose](https://github.com/immich-app/immich/blob/276e3c4d6ad2090ae82fbd530a3cef6912ecae1a/docker/docker-compose.yml)
+and [chart 0.14.0](https://github.com/immich-app/immich-charts/tree/65198d337f8d3dd295b2b9adda79751a533789ee/charts/immich)
+(app v4.0.0, common 5.4.0) as the first comparison points. Preserve the
+reviewed PostgreSQL 17 / VectorChord 1.5.0 / pgvector 0.8.7 combination
+and Valkey 9.1.2 unless separately updating them. Refresh these references
+after each accepted update. See [Renovate verification](immich-step-8.md#renovate).
 
 Upstream references: [upgrading](https://docs.immich.app/install/upgrading/),
 [backup and restore](https://docs.immich.app/administration/backup-and-restore/),

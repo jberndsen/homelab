@@ -2,12 +2,11 @@
 
 1. Add a finance namespace with [Budgero](https://budgero.app/docs/self-hosting-guide)
    to try replacing YNAB.
-2. Finish [Immich validation](../infrastructure/node-main/ns-immich/README.md) in its dedicated namespace
-   for an additional copy of iPhone photos, retaining existing originals.
-   Follow the [Immich implementation handoff](immich.md) one step per agent
-   session; [execution progress](immich-progress.md) tracks runtime checks after the
-   [completed filesystem increase](immich-root-growth.md). Scope
-   includes media/Immich resource allocation and Grafana headroom visibility.
+2. Complete the owner-led [Immich import](../infrastructure/node-main/ns-immich/README.md#full-import-and-second-account),
+   review resource use and confirm results before onboarding the second phone.
+   [Implementation and sample validation](immich-step-8.md) are complete.
+   Keep originals and iCloud until independent versioned offsite protection
+   and a successful joint database and library recovery test (item 11).
 3. Plan how to reinstall the second node with Proxmox and use it for cluster
    capacity or backup.
 4. Complete [Home Assistant validation and follow-ups](home-assistant-stability.md):

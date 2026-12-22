@@ -17,8 +17,9 @@ Follow the [owner decisions](system.md) and [Argo procedures](../ns-argo/SETUP.m
    substituting ns-monitoring for the second overlay. Check the strict
    SealedSecret against the restored controller. Never regenerate credentials
    for an existing database as part of bootstrap.
-3. Only release to main in [step 6](../../../plans/immich.md#step-6--release-immich-and-verify-infrastructure-operation),
-   with owner present for immediate registration. Argo discovers the overlay.
+3. For an empty installation, have the owner present before enabling sync.
+   The overlay is already on main. Follow the [fresh cluster procedure](../ns-argo/SETUP.md#fresh-cluster)
+   to control when Argo starts workloads.
    Claim the first admin at http://immich.home.arpa on a trusted LAN immediately.
    HTTP carries credentials and media in cleartext. Keep external access closed.
 4. Verify Argo Synced/Healthy, then `kubectl -n immich get deploy,pods,pvc,svc,ingress`.
@@ -82,12 +83,29 @@ near midnight, check the Info panel and capture offset. Thumbnail accessibility
 labels can show the previous date even when the timeline and storage folder
 are correct. Same-name uploads can gain a +1 suffix.
 
-Only after sample acceptance check local originals finished downloading and
-space remains. Select the full library, enable automatic and background backup
-and keep the app open on power and home Wi-Fi for initial catch-up. Check
-remaining counts, errors and representative downloads. iOS schedules background
-work. Reopen regularly at home. Repeat separately for the second account only
-after owner sign-off.
+### Full import and second account
+
+1. The owner sample passed. Keep originals and iCloud. Confirm Download and
+   Keep Originals has finished, check free phone space and the shared NAS
+   pool, then switch from the sample album to the whole library including
+   videos. Review exclusions and grant full Photos access.
+2. Enable automatic Wi-Fi backup, background backup and Background App
+   Refresh. Keep Immich open on power and home Wi-Fi for initial catch-up.
+   Reopen regularly at home because iOS controls background timing.
+3. Watch remaining items and errors in Backup. Investigate stalled items,
+   retry failures and check server queues. Reconcile count differences
+   such as duplicates or Live Photos. Download older and recent samples,
+   check edits, dates, locations and video sound, then take a new photo
+   and verify it arrives. Keep both existing copies even after success.
+4. After import, review the import window in [Grafana](../ns-monitoring/README.md)
+   for memory, CPU throttling, disk pressure and queue progress alongside
+   actual Jellyfin playback. If playback suffers, pause bulk uploads and
+   request a resource review with the affected times.
+5. Only after the owner confirms the import, use [account setup](#accounts-and-settings)
+   for his wife with a separate non-admin login and unique label. Exchange
+   credentials privately, change the temporary password and leave partner
+   sharing off. Verify neither login sees the other's private samples.
+   Repeat the sample checks on her phone before repeating steps 1–4.
 
 ## Storage, monitoring and backups
 
@@ -107,6 +125,8 @@ appropriate missing-only processing job from Administration. Verify sample
 results before resuming uploads. ML models persist locally but can be
 downloaded again. The server cache is disposable.
 
+### Native backup and preservation
+
 Daily database dumps target 02:00 Europe/Amsterdam with 14 retained.
 Before an update pause uploads and edits, let jobs drain and use Administration
 → Job Queues → Create job → Create Database Dump. API equivalent is
@@ -121,11 +141,39 @@ media and share the NAS failure domain. Follow the [update runbook](../../../pla
 Review server and ML together with both pins. Update PostgreSQL and Valkey
 individually. Never downgrade across migrations without compatible recovery.
 
+Use the [tested dump checks](../../../plans/immich-step-7.md#2026-12-22--preflight-and-native-dump)
+after creating the job once. Confirm a new timestamp after job submission
+and matching size over SMB and NFS. Verify the protected copy with
+`cmp "$source_dump" "$protected_dump"` using the two private paths.
+Stop on any error or missing recovery files.
+
+## Update smoke checks
+
+From the repository root, after the node check and Argo sync, run
+
+```sh
+kubectl get applications -A
+kubectl -n immich get deploy,pods,pvc,svc,ingress
+kubectl -n immich get pods -o custom-columns='IMAGE:.spec.containers[*].image,ID:.status.containerStatuses[*].imageID'
+kubectl -n immich get events --field-selector type=Warning
+curl -fsS http://immich.home.arpa/api/server/ping
+kubectl -n immich exec deploy/immich-server -- cat /config/immich.json | diff - infrastructure/node-main/ns-immich/base/immich.json
+kubectl -n immich exec deploy/valkey -- valkey-cli ping
+kubectl -n immich exec deploy/immich-server -- df -T /data
+```
+
+Expect Synced/Healthy, four ready Deployments, matching pins, three bound
+claims, no new warnings, pong, no config diff, PONG and the photos NFS
+mount. Compare extensions and internal health with [rollout evidence](../../../plans/immich-step-6.md#rollout-verification).
+Test browser and phone login, [sample uploads and downloads](#iphone-sample-and-subsequent-import),
+search, face processing, queues, database backup, monitoring and playback
+before resuming bulk uploads. Keep the pre-update dump protected.
+
 ## Recovery (untested)
 
 Block clients and coordinate Argo reconciliation using the guarded restore
 procedure before changing storage. Preserve surviving volumes and dumps.
-For VM loss follow the ordinary or guarded VM procedure above and verify
+For VM loss follow the [ordinary or guarded VM procedure](../../../setup.MD#infrastructure-recovery) and verify
 database age against NAS contents before reopening. Avoid concurrent writers.
 For NAS loss recover the matching complete /data tree including hidden markers,
 library, upload, profile, backups, thumbs and encoded-video. Stop if originals

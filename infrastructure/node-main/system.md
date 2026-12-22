@@ -68,9 +68,8 @@
   See the [prerequisite and execution boundary](../../plans/immich.md#local-filesystem-prerequisite-before-step-5);
   dated layout/capacity observations belong in the step evidence, not this record.
 
-- For the planned Immich deployment, the owner confirmed on 2026-11-06 that
-  UNAS Pro has a new empty Shared Drive named `photos`, intended for photo
-  storage. On 2026-12-10 the owner confirmed that photos has no share quota
+- On 2026-11-06 the owner designated the UNAS Pro Shared Drive
+  `photos` for Immich. On 2026-12-10 the owner confirmed that photos has no share quota
   and shares Storage Pool 1 with media, proxmox and backups. See the verified
   client path and permissions in
   [storage preparation](../../plans/immich-step-4.md). The owner wants easy

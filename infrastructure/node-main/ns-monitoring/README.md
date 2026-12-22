@@ -118,8 +118,7 @@ loss; see the recovery procedure below.
 Open [Monitoring - Resource allocation and headroom](http://grafana.home.arpa/d/resource-headroom)
 in Homelab. Its [JSON](base/dashboards/resource-headroom.json) is provisioned
 alongside the overview with the same provider and data source. Default selection
-is media / All; Immich becomes selectable when its Deployments exist. No Immich
-measurements exist before deployment. Both dashboards preserve namespace, Pod
+is media / All. Select immich / All to review import activity. Both dashboards preserve namespace, Pod
 and container identities and use the same Deployment-owner join.
 
 - **Node allocation** covers all namespaces/owner kinds, including Argo's
@@ -180,7 +179,7 @@ When updating either dashboard, keep its own UID/title, `id: null`,
 PromQL against actual series, review the diff, then push main for Argo. Verify
 provisioned JSON, queries, original targets and unchanged history after rollout.
 Do not change resources from idle-only measurements or treat this dashboard as
-proof of two-stream/Immich coexistence; that remains a later acceptance test.
+proof of two-stream/Immich coexistence; the [sample test](../../../plans/immich-step-7.md) covered one stream.
 
 Strict-scope grafana-admin supplies the initial admin-user/admin-password.
 Anonymous access and self-signup are disabled. The bootstrap password only
@@ -365,7 +364,7 @@ seven-day guarantee or disk quota; keep room for WAL, head and compaction.
 PVC confirmation annotations protect against Argo prune/deletion only.
 Direct deletion bypasses them; never delete a claim to test persistence or
 roll back. Restore configuration through Git and wait for Argo. Do not blindly
-downgrade a database image. Future stateful image updates require release review,
+downgrade a database image. Prometheus image updates require release review,
 an application-native backup, one digest update, rollout and smoke test.
 
 History is disposable after storage loss. Reinstall configuration from Git;
