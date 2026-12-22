@@ -77,11 +77,25 @@ in the Immich web client.
 
 The owner accepted Live Photos without testing. This closes that check.
 
+## Download comparison
+
+The browser download matched the SMB copy byte for byte. ExifTool
+confirmed HEIC, matching pixel dimensions, capture instant and GPS
+(within 0.0001 degrees of the Apple Photos catalog). Depth, portrait
+matte and HDR gain map entries were present. The file was smaller than
+the catalog original. The original was unavailable locally for direct
+comparison. Among eight uniquely matched HEIC samples, the two with
+zero Photos adjustment state matched original byte counts. All six
+with nonzero state differed in size, including the download. This
+association cannot establish the cause or quality impact. No proof
+of unmodified source preservation. Keep originals and iCloud.
+
 ## Resume step 7 only
 
-Ask one question at a time and wait for each answer. Next check a
-downloaded original and its resolution. Then check capture dates and
-locations, date boundaries, filename collisions and independent deletion
-using a disposable sample.
+Ask one question at a time. Next compare the same sample with an Apple
+Photos Export Unmodified Original in a separate folder. Check image
+and auxiliary data before deciding on the rendition tradeoff with the
+owner. Then verify an unadjusted sample, date boundaries, filename
+collisions and independent deletion using a disposable sample.
 See [sample checks](immich.md#acceptance-and-owner-checklists).
 Do not repeat dump, playback or remount. Full import stays off. VPN unverified.
