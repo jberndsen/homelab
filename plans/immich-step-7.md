@@ -102,11 +102,20 @@ different contents. This is consistent with a rendered portrait. It does
 not identify where processing occurred or prove visible quality loss.
 The download cannot replace this camera original for archival purposes.
 
+## Portrait decision and unadjusted samples
+
+Owner accepted the visible portrait in Immich while retaining the camera
+originals in Apple Photos and iCloud. For both uniquely matched HEIC samples
+with zero adjustment state in the read-only Apple Photos catalog, local
+originals were available. Full binary comparisons against the SMB library
+files passed for both (Python filecmp.cmp with shallow=False). This result
+covers those two samples only.
+
 ## Resume step 7 only
 
-Ask one question at a time. Confirm whether the owner accepts the visible
-portrait rendition in Immich while keeping camera originals in Apple Photos
-and iCloud. Then verify an unadjusted sample, date boundaries, filename
-collisions and independent deletion using a disposable sample.
+Ask one question at a time. Next check independent deletion of one verified
+disposable sample from Apple Photos, keeping Recently Deleted intact.
+Verify retrieval in the Immich web client. Date boundaries and filename
+collisions remain to check.
 See [sample checks](immich.md#acceptance-and-owner-checklists).
 Do not repeat dump, playback or remount. Full import stays off. VPN unverified.
