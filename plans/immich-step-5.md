@@ -55,14 +55,14 @@ off main until the owner requests step 6 after step 5 passes. See the
 2. Finish Grafana application telemetry panels for API performance and worker
    processing using verified source series. Inspect actual series after release.
    Use [the release monitoring reference](https://github.com/immich-app/immich/blob/b6b4b80df113656bfa4872cab31c7319e89438a9/docs/docs/features/monitoring.md).
-3. Validate Renovate config, rule precedence and real Kubernetes manager
+3. Completed December 22 (see below). Original task: validate Renovate config, rule precedence and real Kubernetes manager
    extraction for all four repositories including the compound database tag.
    A temporary local validator installation needs a compatible Node runtime.
    No successful extraction or hosted scan is claimed.
-4. Write ns-immich/README.md and system.md. Cover setup, mobile onboarding,
+4. Operations draft and system record added December 22. Finish automation and review. Cover setup, mobile onboarding,
    supported idempotent account/label management, backup, updates and disaster
-   recovery. The pinned API exposes POST /api/jobs with name backup-database,
-   GET /api/admin/database-backups and PUT /api/admin/users/{id} (storageLabel).
+   recovery. The v4 API exposes POST /api/jobs with name backup-database,
+   GET /api/admin/database-backups and PATCH /api/admin/users/{id} (storageLabel).
    Confirm permissions, behavior and account privacy. Reconcile root README,
    setup.MD, Argo recovery, monitoring, TODO and the staged update runbook.
 5. Review the complete branch diff and documentation links, repeat dry-runs,

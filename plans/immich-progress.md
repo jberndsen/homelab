@@ -5,8 +5,8 @@ Read that plan's clean-session execution contract before changing status.
 
 Status: steps 1 through 4 complete. The separate storage maintenance is complete.
 Step 5 is in progress on `immich/prepare-deployment`. Resume from the
-[preparation branch handoff](immich-step-5.md#preparation-branch-handoff--2026-12-10).
-Last execution update: 2026-12-10.
+[v4 checkpoint](immich-step-5.md#immich-v401--2026-12-22).
+Last execution update: 2026-12-22.
 
 ## Step status
 
@@ -25,7 +25,19 @@ Allowed statuses: pending, in progress, waiting, complete. A later session
 resumes the first incomplete step; it never skips waiting work. Mark complete
 only when that step's acceptance is satisfied and durable evidence is recorded.
 
-## Current checkpoint — 2026-12-10
+## Current checkpoint — 2026-12-22
+
+Step 5 only. Continue on `immich/prepare-deployment`. Validation `3480395`,
+v4.0.1 implementation `dc8798f`, subsequent ledger commit includes the
+[operations draft](../infrastructure/node-main/ns-immich/README.md).
+No merge, deployment, NAS change or owner action. Renovate local checks done.
+Resume with v4 config, chart, probes and metrics review (items 1–2 in
+[remaining work](immich-step-5.md#remaining-work-in-step-5)). Use the pinned
+v4 sources, ignoring old v3 temporary files. Then finish account automation,
+cross-repository docs and update runbook, final review and checks (4–5).
+Keep step 6 release and infrastructure verification pending.
+
+## Previous checkpoint — 2026-12-10
 
 Step 4 is complete on main. Bootstrap commit `91b70a7` added the dedicated
 namespace and Retain PV. Final verification commit `95219b5` records owner
