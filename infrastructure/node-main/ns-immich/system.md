@@ -14,6 +14,7 @@ and [agreed scope](../../../plans/immich.md#confirmed-scope).
   locations and original formats. Apple-specific organization is secondary.
   Phone deletion must leave the uploaded copy intact. The owner chose Download
   and Keep Originals, with completion still to be checked before bulk import.
+- The owner does not use Live Photos and excludes them from acceptance testing.
 - Home-only HTTP is accepted pending a shared trusted HTTPS solution. Avoid
   public exposure and VPN changes. Prioritize smooth media playback over
   indexing. The owner accepts foreground catch-up and delayed background work.

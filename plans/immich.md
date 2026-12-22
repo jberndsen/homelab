@@ -76,7 +76,7 @@ step in the next session. Do not mark it complete merely to reach a clean stop.
   keep. Do not assume edits are embedded in the source original. Verify actual
   import/export behavior with edited samples, including dates and locations;
   clarify any tradeoff between edited renditions and source originals before
-  bulk import. Live Photos should be included in representative validation.
+  bulk import. The owner accepted Live Photos without testing.
 - Critical-review decision: use standard Immich mobile backup as the default
   initial-import and ongoing-upload method. Check edited-photo behavior in the
   sample. If it does not preserve the intended edited appearance, explain the
@@ -470,7 +470,7 @@ before exposing an unclaimed installation, then resume this same step.
 necessary resource/concurrency tuning, documented corrections and smoke tests.
 
 - Run the representative sample checks below: original files, edits, dates,
-  locations, video/Live Photo, storage layout and independent deletion. Resolve
+  locations, video, storage layout and independent deletion. Resolve
   unexpected edited-file behavior with the owner before allowing full import.
 - Verify direct NAS file access and persistence through scoped application Pod
   replacement/remount without deleting claims or disrupting the NAS itself.
@@ -625,7 +625,7 @@ blindly downgrade against a migrated database.
 - iPhone and browser reach http://immich.home.arpa on home Wi-Fi/LAN. Existing
   VPN access is checked opportunistically with no VPN changes; record failure
   as a limitation rather than expanding scope.
-- Test a representative HEIC/JPEG, video, Live Photo, edited photo and assets
+- Test a representative HEIC/JPEG, video, edited photo and assets
   with known dates/locations. Compare appearance, resolution, metadata and
   downloaded files against the intended source. Confirm physical NAS files
   and person/year/month layout using UniFi/SMB; filesystem modification time

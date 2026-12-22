@@ -70,7 +70,7 @@ with `kubectl -n immich exec -it deploy/immich-server -- immich-admin reset-admi
 Use a v3 or v4 client for this v4 server. Grant local network and Photos
 access, enable Background App Refresh and select only a disposable sample
 album. Check selected counts and exclusions before starting backup. Include
-video, Live Photo and edited examples. Compare appearance, capture date,
+video and edited examples. Compare appearance, capture date,
 location and downloaded originals. Test phone deletion only on an uploaded
 throwaway item and verify server retrieval afterward. Avoid device cleanup
 and synchronized deletion actions. Stop if edits or metadata are missing.

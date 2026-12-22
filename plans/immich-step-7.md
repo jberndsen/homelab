@@ -52,9 +52,7 @@ Eight HEIC and two JPEG files. All ten had dimensions, original date,
 search embedding and matching storageLabel/localDateTime year/month paths.
 Eight with GPS and timezone. Compare against source privately. All ten
 nonempty files read over SMB and NFS matched asset.checksum (SHA-1).
-Compared SMB by originalPath and NFS by sorted digest set. No video or
-Live Photo pair in this batch. No owner confirmation yet of edit fidelity,
-downloads, date boundaries, collisions or independent deletion.
+Compared SMB by originalPath and NFS by sorted digest set. Video and edited appearance were checked separately below.
 
 ## Remount passed · 21:35 CET
 
@@ -77,11 +75,13 @@ was not established.
 Owner confirmed the uploaded short video played correctly with sound
 in the Immich web client.
 
+The owner accepted Live Photos without testing. This closes that check.
+
 ## Resume step 7 only
 
-Ask one question at a time and wait for each answer. Next check Live Photo
-motion in the web client. Then check downloaded originals and resolution,
-capture dates and locations,
-date boundaries, filename collisions and independent disposable deletion.
+Ask one question at a time and wait for each answer. Next check a
+downloaded original and its resolution. Then check capture dates and
+locations, date boundaries, filename collisions and independent deletion
+using a disposable sample.
 See [sample checks](immich.md#acceptance-and-owner-checklists).
 Do not repeat dump, playback or remount. Full import stays off. VPN unverified.
