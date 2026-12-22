@@ -4,7 +4,7 @@ This ledger is the execution checkpoint for [the Immich plan](immich.md).
 Read that plan's clean-session execution contract before changing status.
 
 Status: steps 1 through 5 complete. The separate storage maintenance is complete.
-Step 6 is pending. Start on `immich/prepare-deployment` at the checkpoint below.
+Step 6 is in progress. Resume on `immich/prepare-deployment` at the checkpoint below.
 Last execution update: 2026-12-22.
 
 ## Step status
@@ -16,7 +16,7 @@ Last execution update: 2026-12-22.
 | 3 | Media resource settings and validation | complete | [Execution evidence](immich-step-3.md) |
 | 4 | Photos NFS preparation and validation | complete | [Photos mount, browsing and cleanup evidence](immich-step-4.md) |
 | 5 | Complete deployment preparation on a non-deploying branch | complete | [Preparation evidence](immich-step-5.md) |
-| 6 | Release Immich and verify infrastructure | pending | — |
+| 6 | Release Immich and verify infrastructure | in progress | [Release evidence](immich-step-6.md) |
 | 7 | Phone samples, native backup and playback coexistence | pending | — |
 | 8 | Repository audit and owner handoff | pending | — |
 
@@ -26,6 +26,12 @@ only when that step's acceptance is satisfied and durable evidence is recorded.
 
 ## Current checkpoint — 2026-12-22
 
+Step 6 preflight passed at merge `a73054b`. Owner confirmed immediate
+availability this session. Check [release state and resume instructions](immich-step-6.md)
+and remote main before any push. Keep uploads disabled.
+
+## Step 5 checkpoint — 2026-12-22
+
 Step 5 complete on `immich/prepare-deployment`. Preparation `ba35b33`,
 Renovate `3480395`, v4.0.1 `dc8798f`, operations `5ad0e90`, final implementation
 `0312f1d`. The subsequent merge checkpoint includes main `378349f` and this
@@ -34,7 +40,7 @@ ledger. Identify its exact tip with `git rev-parse origin/immich/prepare-deploym
 cover both server dry-runs, PromQL, account tests and pending runtime checks.
 No deployment, PR, NAS changes or live accounts. No uncommitted work required.
 
-On next request begin [step 6](immich.md#step-6--release-immich-and-verify-infrastructure-operation).
+At that checkpoint the next request would begin [step 6](immich.md#step-6--release-immich-and-verify-infrastructure-operation).
 Review the branch against current main and check live prerequisites. Reuse
 the pinned v4 evidence. Confirm owner availability to claim the first admin
 privately immediately on release **before** making the installation reachable.
