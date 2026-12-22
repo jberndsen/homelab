@@ -68,3 +68,21 @@ off main until the owner requests step 6 after step 5 passes. See the
 5. Review the complete branch diff and documentation links, repeat dry-runs,
    verify live deployment boundary, then mark the step complete and push a
    final checkpoint. Runtime checks and any merge to main belong to later steps.
+
+## Validation checkpoint — 2026-12-22
+
+On preparation commit `ba35b33`, the node was Ready, the photos PV Available
+and unclaimed, and no deployments, pods or PVCs existed in immich. Repeated
+both production server dry-runs without errors. Compared all four rendered
+image strings to the step 1 table and counted three claim confirmation annotations.
+
+Remaining item 3 passed locally. With Node 22.17.1 and Renovate 43.288.0,
+`renovate-config-validator --strict renovate.json` passed. Resolved presets
+with Renovate's resolveConfigPresets, matched all four deployment paths against
+managerFilePatterns, ran Kubernetes extractPackageFile and applied packageRules
+with applyPackageRules to each Docker dependency. All four extracted the
+step 1 tags and full digests with valid Docker versions and no skip reason.
+Only server and ML v3.4.2 received “Immich application release”. Valkey 9.1.2
+and PostgreSQL 17-vectorchord1.5.0-pgvector0.8.7 remained ungrouped. The
+PostgreSQL filter accepted the current tag and rejected its PG18 equivalent.
+Automerge was false throughout. Hosted scan pending after release.
