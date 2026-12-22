@@ -1,7 +1,7 @@
 # Immich operations
 
-Preparation only. [Step 5 evidence](../../../plans/immich-step-5.md#immich-v401--2026-12-22)
-records the selected v4.0.1 images. See the [fixed chart and probe comparison](../../../plans/immich-step-5.md#v4-monitoring-and-probe-review). Runtime procedures below await steps 6–7.
+Released via Argo in [step 6](../../../plans/immich-step-6.md). [Step 5 evidence](../../../plans/immich-step-5.md#immich-v401--2026-12-22)
+records the selected v4.0.1 images. See the [fixed chart and probe comparison](../../../plans/immich-step-5.md#v4-monitoring-and-probe-review). See the [ledger](../../../plans/immich-progress.md) for runtime validation status.
 Follow the [owner decisions](system.md) and [Argo procedures](../ns-argo/SETUP.md).
 
 ## First installation
@@ -26,7 +26,7 @@ Follow the [owner decisions](system.md) and [Argo procedures](../ns-argo/SETUP.m
    Check each deployment with `kubectl -n immich rollout status deployment/NAME`,
    inspect events, restarts and model downloads, and check
    `curl -fsS http://immich.home.arpa/api/server/ping`. Compare running image
-   IDs with each pinned index's amd64 manifest. Keep automatic uploads off.
+   IDs with the pinned index digests or their linux/amd64 child digests. Keep automatic uploads off.
 
 ## Accounts and settings
 

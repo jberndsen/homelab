@@ -17,12 +17,26 @@ Namespace active and empty of workloads and claims. Retain PV Available,
 contained only Finder metadata. No NAS changes. Owner confirmed ready
 for immediate private registration this session.
 
+## Release
+
+Pushed `6b98890` to main and preparation together via fast-forward. Argo
+owns discovery and sync. No manual workload applies.
+
 ## Resume
 
 Check git ls-remote origin refs/heads/main and kubectl get applications -A
 first after the normal node check. If main contains the overlay, monitor
-Argo and check /api/server/features for isInitialized immediately. Ensure
+Argo and check /api/server/config for isInitialized immediately. Ensure
 owner claims first admin privately at http://immich.home.arpa. If unreleased,
 reconfirm owner presence before pushing. Keep all uploads off. Verify storage
 label privately, effective config, images, mounts, migrations, restarts,
 connectivity and metrics per [step 6](immich.md#step-6--release-immich-and-verify-infrastructure-operation).
+
+## Initial sync
+
+Argo discovered Immich and synced. All three claims bound as intended.
+ML, Valkey and PostgreSQL became Ready with matching index digests.
+GHCR returned HTTP 429 on server downloads. Let kubelet retry. While
+the endpoint is unavailable the first account is still pending. If a
+prolonged outage prevents attended registration, withhold ingress via
+Git before leaving it unattended.

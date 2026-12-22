@@ -26,8 +26,7 @@ only when that step's acceptance is satisfied and durable evidence is recorded.
 
 ## Current checkpoint — 2026-12-22
 
-Step 6 preflight passed at merge `a73054b`. Owner confirmed immediate
-availability this session. Check [release state and resume instructions](immich-step-6.md)
+Step 6 preflight passed at merge `a73054b`. Released `6b98890` to main with owner present. Check [release state and resume instructions](immich-step-6.md)
 and remote main before any push. Keep uploads disabled.
 
 ## Step 5 checkpoint — 2026-12-22

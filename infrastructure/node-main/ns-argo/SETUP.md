@@ -224,7 +224,7 @@ validate the intended restore method before relying on it.
    kubectl -n argocd get applications -o custom-columns='NAME:.metadata.name,AUTO:.spec.syncPolicy.automated.enabled,PRUNE:.spec.syncPolicy.automated.prune,SELFHEAL:.spec.syncPolicy.automated.selfHeal,FINALIZERS:.metadata.finalizers,OPERATION:.operation'
    ```
 
-   Expect `media`, `monitoring`, `sealed-secrets` and (once released to main)
+   Expect `media`, `monitoring`, `sealed-secrets` and
    `immich`, with false/false/false and no
    finalizers or operation. Do not continue if any generated policy is enabled.
 3. Restore verified sealing keys using the NAS README before syncing the
@@ -256,7 +256,7 @@ validate the intended restore method before relying on it.
    start empty on a fresh monitoring volume. Preserve any existing claim;
    never delete one to resolve a sync failure. This does not authorize empty
    replacement volumes for media application data.
-7. If main includes Immich, keep clients blocked and automation disabled.
+7. For Immich, keep clients blocked and automation disabled.
    Sync only its immich-database SealedSecret and verify decryption. Review
    all three claims, the Retain photos PV and local PostgreSQL mapping before
    syncing workloads. Follow [Immich recovery](../ns-immich/README.md#recovery-untested)
@@ -293,7 +293,7 @@ Before taking a guarded recovery backup:
 
 1. Follow [Pausing and resuming](#pausing-and-resuming): set the ApplicationSet
    template's `enabled`, `prune` and `selfHeal` to false, apply it manually,
-   and verify every Application (including `immich` once released)
+   and verify every Application (including `immich`)
    inherited false/false/false. Keep
    `allowEmpty: false`, resource preservation and all confirmation annotations.
 2. Finish or terminate active syncs in the Argo UI. Check the operation fields
@@ -382,7 +382,7 @@ should be pending. In each Argo app's resource list, inspect **all** pending
 prunes, not just PVCs; also inspect deletion timestamps for every managed
 resource. Keep namespaces and the NAS PVs outside Argo ownership.
 
-When Immich is released, also check `kubectl -n immich get deploy,pods,pvc,sealedsecrets`.
+Also check `kubectl -n immich get deploy,pods,pvc,sealedsecrets`.
 Require four available Deployments, three correctly bound and protected
 claims and successful decryption of immich-database. Verify the server ping,
 login and original download from a known sample if present. See
