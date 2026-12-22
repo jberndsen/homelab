@@ -3,8 +3,8 @@
 This ledger is the execution checkpoint for [the Immich plan](immich.md).
 Read that plan's clean-session execution contract before changing status.
 
-Status: steps 1 through 7 complete. The separate storage maintenance is complete.
-Step 8 is pending. Resume from updated main.
+Status: all eight steps complete. The separate storage maintenance is complete.
+No implementation steps remain. Full import is owner-led and pending.
 Last execution update: 2026-12-22.
 
 ## Step status
@@ -18,13 +18,26 @@ Last execution update: 2026-12-22.
 | 5 | Complete deployment preparation on a non-deploying branch | complete | [Preparation evidence](immich-step-5.md) |
 | 6 | Release Immich and verify infrastructure | complete | [Release evidence](immich-step-6.md) |
 | 7 | Phone samples, native backup and playback coexistence | complete | [Sample and dump evidence](immich-step-7.md) |
-| 8 | Repository audit and owner handoff | pending | — |
+| 8 | Repository audit and owner handoff | complete | [Final audit](immich-step-8.md) |
 
 Allowed statuses: pending, in progress, waiting, complete. A later session
 resumes the first incomplete step; it never skips waiting work. Mark complete
 only when that step's acceptance is satisfied and durable evidence is recorded.
 
 ## Current checkpoint — 2026-12-22
+
+[Step 8 complete](immich-step-8.md) on main at `55ccacc`. This subsequent
+ledger checkpoint closes implementation. Live health, pins, configuration,
+dry-runs, metrics, dump integrity, hosted extraction and local grouping passed.
+Documentation only, no deployment, PR, NAS changes or new owner decisions.
+No temporary files required. [Update runbook](immich-update.md) ready.
+Follow the [owner checklist](../infrastructure/node-main/ns-immich/README.md#full-import-and-second-account)
+when ready. Recovery remains untested. Offsite, snapshots and HTTPS remain
+separate. No automatic follow-on work.
+
+## Step 7 checkpoint — 2026-12-22
+
+All checkpoints below describe the state at the time of each step.
 
 [Step 7 complete](immich-step-7.md) on main after step 6 completion
 `e244fed`. Dump checkpoint `0a8b4cd`. Native dump created once and verified via NFS and SMB.
