@@ -112,15 +112,25 @@ backup verification, rollout/smoke evidence and remaining limitations. Do not
 claim recovery was tested unless it actually was; an isolated restore exercise
 is not part of routine updates by default.
 
+## Initial release references
+
+Use [operations](../infrastructure/node-main/ns-immich/README.md) for
+[backup and preservation](../infrastructure/node-main/ns-immich/README.md#storage-monitoring-and-backups)
+and [smoke checks](../infrastructure/node-main/ns-immich/README.md#first-installation).
+The [production overlay](../infrastructure/node-main/ns-immich/overlays/prod/kustomization.yaml)
+uses [base manifests](../infrastructure/node-main/ns-immich/base) and
+[Git-managed config](../infrastructure/node-main/ns-immich/base/immich.json).
+Deployment and Service names match in namespace immich: immich-server,
+immich-machine-learning, postgres and valkey. Compare with
+[initial v4.0.1 release and Compose](immich-step-5.md#immich-v401--2026-12-22)
+and [chart comparison](immich-step-5.md#v4-monitoring-and-probe-review).
+Local Renovate extraction and scoping passed. Verify hosted results after release.
+
 ## Initial implementation must complete
 
-- Link the actual application README, manifest/config locations and exact
-  workload/service names after installation.
 - Provide tested native-backup creation/status commands, backup location,
   recovery-point preservation steps and smoke-test commands in that README;
   link them here without duplicating conflicting instructions.
-- Record fixed upstream application/Compose/chart references for future diffs.
-- Verify the scoped Renovate grouping and repository-policy exception.
 - Mark this runbook ready only after reviewing it against the installed setup.
 
 Upstream references: [upgrading](https://docs.immich.app/install/upgrading/),

@@ -2,7 +2,7 @@
 
 1. Add a finance namespace with [Budgero](https://budgero.app/docs/self-hosting-guide)
    to try replacing YNAB.
-2. Add an `immich` namespace with [Immich](https://docs.immich.app/install/kubernetes/)
+2. Finish [Immich deployment and validation](../infrastructure/node-main/ns-immich/README.md) in the prepared namespace
    for an additional copy of iPhone photos, retaining existing originals.
    Follow the [Immich implementation handoff](immich.md) one step per agent
    session; [execution progress](immich-progress.md) tracks deployment preparation after the

@@ -4,7 +4,8 @@ K3s media stack on `node-main`, with deployable configuration under
 `infrastructure/node-main`.
 
 Argo CD reconciles media, monitoring and Sealed Secrets from public GitHub `main`.
-Namespaces, the NAS PV, Argo itself and its ApplicationSet are manually managed.
+Immich joins them when its production overlay reaches `main`.
+Namespaces, the NAS PVs, Argo itself and its ApplicationSet are manually managed.
 Git stores configuration; application data, NAS media and sealing keys require
 separate recovery sources. Keep credentials and private keys outside Git.
 
@@ -14,4 +15,5 @@ separate recovery sources. Keep credentials and private keys outside Git.
 - [Infrastructure recovery](setup.MD)
 - [Argo CD bootstrap, operations and recovery](infrastructure/node-main/ns-argo/SETUP.md)
 - [Monitoring operations](infrastructure/node-main/ns-monitoring/README.md)
+- [Immich operations and recovery](infrastructure/node-main/ns-immich/README.md)
 - [Next steps](plans/TODO.md)

@@ -13,7 +13,7 @@ export TMPDIR="$PWD/tmp"
 
 ## Ownership and reconciliation
 
-`cluster/` manually owns namespaces and the NAS PV. `ns-argo/` manually owns
+`cluster/` manually owns namespaces and the NAS PVs. `ns-argo/` manually owns
 Argo CD and its separately applied ApplicationSet. Argo never manages itself.
 The pinned standard non-HA install retains upstream NetworkPolicies; upstream
 workloads have no resource requests/limits, so check usage after bootstrap.
@@ -28,7 +28,7 @@ its Git resources. Separate Applications do not impose startup order.
 Automatic sync, pruning and self-healing are enabled. `allowEmpty: false`
 blocks an entirely empty desired application, but not partial resource removal.
 `preserveResourcesOnDeletion: true` and absent Argo deletion finalizers preserve
-resources when a discovered Application disappears. Media and monitoring PVCs,
+resources when a discovered Application disappears. Media, Immich and monitoring PVCs,
 SealedSecrets and the Sealed Secrets CRD require `Prune=confirm,Delete=confirm`.
 See [Intentional removal](#intentional-removal) before deleting resources.
 
@@ -49,7 +49,7 @@ as described under [Fresh cluster](#fresh-cluster).
    kubectl apply -k infrastructure/node-main/cluster
    ```
 
-   `cluster/` owns namespaces and the NAS PV manually. On an existing cluster,
+   `cluster/` owns namespaces and the NAS PVs manually. On an existing cluster,
    stop if the diff unexpectedly changes storage. A Namespace groups resources;
    declaring it here keeps its lifecycle outside Argo ownership.
 
@@ -183,13 +183,14 @@ differences. Preserve existing images, selectors, mounts and credentials.
 | --- | --- |
 | Kubernetes configuration | This Git repository and its history; review the chosen commit before applying it. Keep a separate repository copy for loss of GitHub access. |
 | Application databases, settings and local PVC data | Proxmox VM 103 backup with all application-data disks included; Git does not contain this data. |
+| Immich | Match the local PostgreSQL recovery point with the complete NAS photos tree. Native dumps on photos share its failure domain. |
 | NAS media | Separate NAS-media backup; a VM backup covers neither the external share nor its files. Confirm the backup source before claiming full disaster recovery. |
 | Sealing private keys | Verified encrypted NAS key backup plus the passphrase in the password manager; retain old keys for old ciphertext. |
 
 A PVC (PersistentVolumeClaim) is an application's request for storage. A PV
 (PersistentVolume) is the storage assigned to it. Their binding links the claim
 to its data. Local-path PVs use reclaim policy `Delete`, which allows disk
-cleanup after claim deletion; the shared NAS PV uses `Retain`.
+cleanup after claim deletion; the shared NAS PVs use `Retain`.
 
 Use the NAS key-backup directory and password-manager entry in
 [Sealed Secrets](#sealed-secrets). Keep an independent copy for NAS loss.
@@ -223,7 +224,8 @@ validate the intended restore method before relying on it.
    kubectl -n argocd get applications -o custom-columns='NAME:.metadata.name,AUTO:.spec.syncPolicy.automated.enabled,PRUNE:.spec.syncPolicy.automated.prune,SELFHEAL:.spec.syncPolicy.automated.selfHeal,FINALIZERS:.metadata.finalizers,OPERATION:.operation'
    ```
 
-   Wait for exactly `media`, `monitoring` and `sealed-secrets`, with false/false/false and no
+   Expect `media`, `monitoring`, `sealed-secrets` and (once released to main)
+   `immich`, with false/false/false and no
    finalizers or operation. Do not continue if any generated policy is enabled.
 3. Restore verified sealing keys using the NAS README before syncing the
    controller. If it already started, restart it after importing keys so it
@@ -254,7 +256,12 @@ validate the intended restore method before relying on it.
    start empty on a fresh monitoring volume. Preserve any existing claim;
    never delete one to resolve a sync failure. This does not authorize empty
    replacement volumes for media application data.
-7. Run the [read-only checks](#recovery-checks). Enable automation only after
+7. If main includes Immich, keep clients blocked and automation disabled.
+   Sync only its immich-database SealedSecret and verify decryption. Review
+   all three claims, the Retain photos PV and local PostgreSQL mapping before
+   syncing workloads. Follow [Immich recovery](../ns-immich/README.md#recovery-untested)
+   for matching database and files. Stop on empty or unexpected storage.
+8. Run the [read-only checks](#recovery-checks). Enable automation only after
    keys, application data, storage and smoke checks pass and the owner approves
    resuming. Use [Pausing and resuming](#pausing-and-resuming);
    verify inherited policies and all deletion protections again. Remove the
@@ -286,7 +293,7 @@ Before taking a guarded recovery backup:
 
 1. Follow [Pausing and resuming](#pausing-and-resuming): set the ApplicationSet
    template's `enabled`, `prune` and `selfHeal` to false, apply it manually,
-   and verify all three Applications (`media`, `monitoring`, `sealed-secrets`)
+   and verify every Application (including `immich` once released)
    inherited false/false/false. Keep
    `allowEmpty: false`, resource preservation and all confirmation annotations.
 2. Finish or terminate active syncs in the Argo UI. Check the operation fields
@@ -366,22 +373,28 @@ kubectl get crd sealedsecrets.bitnami.com -o jsonpath='{.metadata.annotations.ar
 curl --noproxy '*' --fail http://homepage.home.arpa/api/healthcheck
 ```
 
-Before enabling automation, require all three Applications Synced/Healthy,
+Before enabling automation, require all expected Applications Synced/Healthy,
 eight available media Deployments and Ready monitoring workloads. Require nine
-media and both monitoring PVCs Bound with the intended data/bindings, all three
+media and both monitoring PVCs Bound with the intended data/bindings, all managed
 SealedSecrets successfully decrypted, and confirmation options on all managed
 PVCs, SealedSecrets and the CRD. No operation, deletion approval or deletion
 should be pending. In each Argo app's resource list, inspect **all** pending
 prunes, not just PVCs; also inspect deletion timestamps for every managed
-resource. Keep namespaces and the NAS PV outside Argo ownership.
+resource. Keep namespaces and the NAS PVs outside Argo ownership.
 
-Open the seven web apps (Homepage, Jellyfin, Sonarr, Radarr, Prowlarr, Bazarr,
+When Immich is released, also check `kubectl -n immich get deploy,pods,pvc,sealedsecrets`.
+Require four available Deployments, three correctly bound and protected
+claims and successful decryption of immich-database. Verify the server ping,
+login and original download from a known sample if present. See
+[Immich operations](../ns-immich/README.md).
+
+Open the seven media web apps (Homepage, Jellyfin, Sonarr, Radarr, Prowlarr, Bazarr,
 Seerr); expect working pages. Verify Transmission rejects anonymous RPC and
 accepts existing credentials for read-only `session-get`. Check Homepage's four
 widgets and play existing NAS media in Jellyfin. Do not use downloads, imports,
 deletions or library cleanup as tests. The manifests under `tests/` include a
 NAS **write** test; do not apply them as a read-only recovery check.
-For monitoring, verify Grafana login, its Prometheus data source and all three
+For monitoring, verify Grafana login, its Prometheus data source and all provisioned
 sections of the Git-managed overview. Check all configured scrape targets
 using the [read-only monitoring queries](../ns-monitoring/README.md#read-only-cluster-inspections).
 These health checks do not prove backup coverage or restore success.
@@ -410,7 +423,7 @@ inherit the current enabled policy and may deploy immediately. For staged
 onboarding, pause the set first, verify every generated policy is disabled,
 then manually sync/review the app before resuming. Directory discovery creates
 its Application.
-Bootstrap namespaces and the NAS PV remain outside Argo ownership.
+Bootstrap namespaces and the NAS PVs remain outside Argo ownership.
 
 ### Pausing and resuming
 

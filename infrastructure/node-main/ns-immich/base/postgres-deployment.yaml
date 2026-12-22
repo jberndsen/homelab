@@ -46,14 +46,24 @@ spec:
         startupProbe:
           exec:
             command:
-            - "/usr/local/bin/healthcheck.sh"
+            # Initialization briefly runs a socket-only server. Require TCP too.
+            - sh
+            - -ec
+            - |
+              pg_isready -h 127.0.0.1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"
+              exec /usr/local/bin/healthcheck.sh
           periodSeconds: 10
           timeoutSeconds: 5
           failureThreshold: 30
         readinessProbe:
           exec:
             command:
-            - "/usr/local/bin/healthcheck.sh"
+            # Initialization briefly runs a socket-only server. Require TCP too.
+            - sh
+            - -ec
+            - |
+              pg_isready -h 127.0.0.1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"
+              exec /usr/local/bin/healthcheck.sh
           periodSeconds: 10
           timeoutSeconds: 5
         volumeMounts:

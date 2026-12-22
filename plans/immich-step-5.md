@@ -112,3 +112,53 @@ and [OpenAPI](https://github.com/immich-app/immich/blob/276e3c4d6ad2090ae82fbd53
   Server dry-run passed again. No deployments, pods or PVCs in immich.
 - Resume remaining items 1 and 2 **using v4 sources**, including chart comparison,
   config loading, probes and metrics. Then items 4 and 5. Item 3 done.
+
+## V4 monitoring and probe review
+
+2026-12-22, step 5 only. Use this evidence directly on resume. Reuse the
+ignored cache in `tmp/immich-step-5/v4/` when available. Run
+`shasum -a 256 -c sources.sha256` there to check the source inventory.
+No need to re-fetch unchanged inputs. Outside that directory the earlier
+step 5 API and TypeScript files are v3. Step 1's PostgreSQL image files
+remain applicable. Only refresh missing evidence or changed versions.
+Batch remaining live checks after edits.
+
+- Compared [chart 0.14.0](https://github.com/immich-app/immich-charts/tree/65198d337f8d3dd295b2b9adda79751a533789ee/charts/immich)
+  (app v4.0.0, common 5.4.0) with pinned Compose and overlays. Server
+  /api/server/ping on 2283, ML /ping on 3003 and internal 8081/8082 match.
+  Ingress selects HTTP only. Keep explicit server cache and independent
+  Valkey and PG choices from the v4 checkpoint.
+- [Config loader](https://github.com/immich-app/immich/blob/276e3c4d6ad2090ae82fbd530a3cef6912ecae1a/server/src/utils/config.ts)
+  applies defaults, database, file, then environment and validates merged
+  settings. Invalid file entries can abort startup. Config DTO and queue
+  service support concurrency 1 for the five selected queues. Other queues
+  retain defaults and multiple queues can run simultaneously.
+- Local PGDATA matches the image. Keep data checksums, SSD and upstream
+  healthcheck (socket readiness and checksum failures). Added TCP readiness
+  before that script to exclude the temporary socket-only initialization
+  phase. Confirm extensions, actual startup and dump in steps 6–7.
+- [Worker events](https://github.com/immich-app/immich/blob/276e3c4d6ad2090ae82fbd530a3cef6912ecae1a/server/src/services/telemetry.service.ts)
+  emit snake-case queue active gauges and completion counters.
+  [HTTP instrumentation](https://github.com/immich-app/immich/blob/276e3c4d6ad2090ae82fbd530a3cef6912ecae1a/server/src/repositories/telemetry.repository.ts)
+  uses OpenTelemetry. Inspected lockfile and 0.301.2 instrumentation-http
+  and exporter-prometheus packages. Server request duration uses seconds,
+  dots become underscores and monotonic counters gain _total. Confirm
+  observed series and activity at release and during samples.
+- Both production overlays rendered and passed server dry-runs. Promtool
+  accepted candidate prometheus.yaml via stdin. Live query API accepted
+  all 13 changed expressions (5m rate window), six existing jobs Up and
+  both Immich jobs Missing as expected. Twelve application queries were
+  empty. Dashboard IDs and grid positions are unique and non-overlapping.
+  Node Ready, photos PV Available, no Immich deployments, pods or claims.
+  No activation or NAS actions.
+
+### Account and recovery preparation
+
+Added an interactive loopback-only account helper using the pinned API and
+private prompts. Offline fake API checks covered missing owner, conflicting
+label, refused change, owner PATCH, member POST, repeat no-ops and inactive
+account rejection. No live account calls. Updated application, bootstrap,
+recovery, monitoring, update and TODO guidance. Verify real account behavior,
+admin claim and effective settings in step 6 with the owner present. Check
+WebSockets, large video, original retrieval, queue work and real dumps during
+runtime validation. Recovery is untested.

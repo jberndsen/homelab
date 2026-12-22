@@ -51,13 +51,14 @@ It uses the provisioned `prometheus` data-source UID. The original
 copy in Grafana's database. It is an experimental copy, not an automatically
 updated mirror of the curated dashboard.
 
-The overview has three expanded sections:
+The overview has four expanded sections:
 
 | Section | Coverage | Filters |
 | --- | --- | --- |
 | System | VM CPU, memory, root disk available, ens18 receive/transmit and netdev collector health | Always the Ubuntu/K3s VM |
 | Cluster | Eight expected scrape targets with Immich, Node Ready/pressure, PVC binding and namespace-level Deployment replica totals | Always the whole cluster |
 | Workloads | Desired/available replicas, container readiness, CPU cores, memory working set and restarts | Workload namespace and Deployment; default media / All |
+| Immich | API request rate and p95 latency, active jobs and completion rate for five processing queues | Fixed Immich jobs, independent of workload selection |
 
 The workload dropdown is populated from Deployment metrics. Pod/container
 queries join the controlling ReplicaSet owner and derive the Deployment name
@@ -68,13 +69,24 @@ the consumption series. The selected-range restart increase uses current owners;
 it does not count already-deleted Pods and may be fractional due to extrapolation.
 
 The scrape-target panel distinguishes Up (1), Down (0) and Missing (-1) for
-the six configured jobs. Other absent measurements display No data; no zero
+the eight configured jobs. Other absent measurements display No data; no zero
 fill or null bridging turns missing data into health. Node/PVC/readiness values
 describe Kubernetes state, not working playback, filesystem integrity or backups.
 Rate windows adapt with `$__rate_interval`; memory/disk use byte units, network
 uses bytes/sec, and container CPU uses cores. Stat tiles are instant queries at
 the selected end time; trend panels cover the displayed interval. The overview
 refreshes every 30 seconds.
+
+Immich scrapes use the internal server Service on 8081 (API) and 8082
+(workers). Only application HTTP goes through ingress. The panels reflect
+[v4.0.1 instrumentation](../../../plans/immich-step-5.md#v4-monitoring-and-probe-review).
+After release check both targets, then use Explore to inspect
+`{job="immich-api",__name__=~"http_server_request_duration.*"}` during browsing
+and `{job="immich-workers",__name__=~"immich_queues_.*"}` during sample jobs.
+Confirm histogram units and counter names before relying on these panels.
+Idle queues may have no series. Scrapes can miss short jobs, and completion
+events do not establish success. Check uploads in Immich and verify dump
+freshness and share capacity [separately](../ns-immich/README.md#storage-monitoring-and-backups).
 
 Grafana mounts the provider and JSON from read-only generated ConfigMaps.
 Content hashes trigger a Grafana rollout through Argo after configuration

@@ -1,7 +1,7 @@
 # Immich operations
 
 Preparation only. [Step 5 evidence](../../../plans/immich-step-5.md#immich-v401--2026-12-22)
-records the selected v4.0.1 images. Runtime procedures below await steps 6–7.
+records the selected v4.0.1 images. See the [fixed chart and probe comparison](../../../plans/immich-step-5.md#v4-monitoring-and-probe-review). Runtime procedures below await steps 6–7.
 Follow the [owner decisions](system.md) and [Argo procedures](../ns-argo/SETUP.md).
 
 ## First installation
@@ -34,8 +34,20 @@ Manage system settings in [immich.json](base/immich.json). V4 allows changes
 to omitted fields from the database. Review effective settings privately,
 including after restores. Keep account, label and library state in PostgreSQL.
 
-Before uploads assign a unique simple label per person. For repeatable admin
-operations use the [release API](https://github.com/immich-app/immich/blob/276e3c4d6ad2090ae82fbd530a3cef6912ecae1a/open-api/immich-openapi-specs.json)
+Before uploads assign a unique simple label per person. Use lowercase ASCII
+letters, digits, hyphens and underscores, starting with a letter (40 characters
+maximum in the helper). In a private terminal start
+`kubectl -n immich port-forward --address 127.0.0.1 svc/immich-server 12283:2283`.
+Confirm the forward is listening successfully. Create a temporary admin API
+key with adminUser.read and adminUser.update, adding adminUser.create for
+the second person only. In another private terminal from the repository root
+run `python3 -B infrastructure/node-main/ns-immich/account.py owner`. Use
+`member` instead only at the later second-account onboarding. All inputs are
+hidden. Confirm EMPTY only after checking no assets exist. Revoke the key
+and stop the forward with Ctrl-C even on failure. The helper has offline
+tests only. Check behavior against the running release before bulk import.
+
+For repeatable admin operations use the [release API](https://github.com/immich-app/immich/blob/276e3c4d6ad2090ae82fbd530a3cef6912ecae1a/open-api/immich-openapi-specs.json)
 through a private session. Keep inputs, responses and tokens out of logs.
 Read GET /api/admin/users?withDeleted=true (adminUser.read). Match the exact
 email case-insensitively. Stop on deleted, ambiguous or conflicting records
@@ -78,6 +90,12 @@ model and server cache growth via [Grafana](../ns-monitoring/README.md).
 Check both Immich scrape jobs, readiness, CPU, throttling, memory and restarts.
 Scrape success cannot establish backup freshness or upload completeness.
 
+Valkey uses disposable storage. Replacing the Pod can lose queued jobs.
+Check failed and missing jobs after restarts, retry failed items or run the
+appropriate missing-only processing job from Administration. Verify sample
+results before resuming uploads. ML models persist locally but can be
+downloaded again. The server cache is disposable.
+
 Daily database dumps target 02:00 Europe/Amsterdam with 14 retained.
 Before an update pause uploads and edits, let jobs drain and use Administration
 → Job Queues → Create job → Create Database Dump. API equivalent is
@@ -85,7 +103,9 @@ POST /api/jobs with `{"name":"backup-database"}` (job.create). Verify completion
 via GET /api/admin/database-backups (maintenance) and a fresh nonempty file
 under photos/backups (/data/backups). Check gzip integrity privately and
 record size, timestamp and corresponding file set. Manual dumps consume
-retention slots. Preserve matching media while writes are paused. Dumps omit
+retention slots. Copy the verified dump outside the rotating backups folder to a private
+recovery location and compare checksums before releasing an update. Preserve
+matching media while writes are paused. Dumps omit
 media and share the NAS failure domain. Follow the [update runbook](../../../plans/immich-update.md).
 Review server and ML together with both pins. Update PostgreSQL and Valkey
 individually. Never downgrade across migrations without compatible recovery.
