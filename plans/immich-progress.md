@@ -34,7 +34,7 @@ Sample evidence at `4d5f229`. Edited appearance passed. Video with sound passed 
 Download comparison (`7cdb185`) matches format and resolution.
 Unmodified export comparison (`54ba2b1`) confirmed different portrait pixels.
 Owner accepted the portrait with originals retained. Two unadjusted HEIC files matched byte for byte (`51218b1`).
-Independent deletion passed (`3095de3`). Resume the midnight and filename collision test when Chrome is free.
+Independent deletion passed (`0f620fa`). Resume the midnight and filename collision test when Chrome is free.
 Resume step 7 only, one question at a time, waiting for each reply. Full import stays off. Step 8
 (repository audit and owner handoff) has not begun.
 
