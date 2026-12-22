@@ -58,7 +58,7 @@ The overview has four expanded sections:
 | System | VM CPU, memory, root disk available, ens18 receive/transmit and netdev collector health | Always the Ubuntu/K3s VM |
 | Cluster | Eight expected scrape targets with Immich, Node Ready/pressure, PVC binding and namespace-level Deployment replica totals | Always the whole cluster |
 | Workloads | Desired/available replicas, container readiness, CPU cores, memory working set and restarts | Workload namespace and Deployment; default media / All |
-| Immich | API request rate and p95 latency, active jobs and completion rate for five processing queues | Fixed Immich jobs, independent of workload selection |
+| Immich | API session lookup rate and p95 lookup time, active jobs and completion rate for five processing queues | Fixed Immich jobs, independent of workload selection |
 
 The workload dropdown is populated from Deployment metrics. Pod/container
 queries join the controlling ReplicaSet owner and derive the Deployment name
@@ -78,12 +78,13 @@ the selected end time; trend panels cover the displayed interval. The overview
 refreshes every 30 seconds.
 
 Immich scrapes use the internal server Service on 8081 (API) and 8082
-(workers). Only application HTTP goes through ingress. The panels reflect
-[v4.0.1 instrumentation](../../../plans/immich-step-5.md#v4-monitoring-and-probe-review).
-After release check both targets, then use Explore to inspect
-`{job="immich-api",__name__=~"http_server_request_duration.*"}` during browsing
-and `{job="immich-workers",__name__=~"immich_queues_.*"}` during sample jobs.
-Confirm histogram units and counter names before relying on these panels.
+(workers). Only application HTTP goes through ingress. The API panels use the
+[observed v4.0.1 session lookup histogram](../../../plans/immich-step-6.md#monitoring-correction).
+These measure successful session lookups by token in milliseconds. One
+request may skip a lookup and the timing excludes other request processing.
+Inspect `{job="immich-api",__name__=~"immich_session_repository_get_by_token_duration.*"}`
+during authenticated browsing and `{job="immich-workers",__name__=~"immich_queues_.*"}`
+during sample jobs. Confirm queue counter names during sample processing.
 Idle queues may have no series. Scrapes can miss short jobs, and completion
 events do not establish success. Check uploads in Immich and verify dump
 freshness and share capacity [separately](../ns-immich/README.md#storage-monitoring-and-backups).

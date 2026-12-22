@@ -36,7 +36,11 @@ including after restores. Keep account, label and library state in PostgreSQL.
 
 Before uploads assign a unique simple label per person. Use lowercase ASCII
 letters, digits, hyphens and underscores, starting with a letter (40 characters
-maximum in the helper). In a private terminal start
+maximum in the helper). In v4.0.1 open Administration → Users → select
+the account → Edit → Storage label. Replace the generic admin label while
+the library is empty and save. No migration is needed for an empty library.
+
+For the API alternative, in a private terminal start
 `kubectl -n immich port-forward --address 127.0.0.1 svc/immich-server 12283:2283`.
 Confirm the forward is listening successfully. Create a temporary admin API
 key with adminUser.read and adminUser.update, adding adminUser.create for

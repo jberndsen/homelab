@@ -22,21 +22,46 @@ for immediate private registration this session.
 Pushed `6b98890` to main and preparation together via fast-forward. Argo
 owns discovery and sync. No manual workload applies.
 
-## Resume
-
-Check git ls-remote origin refs/heads/main and kubectl get applications -A
-first after the normal node check. If main contains the overlay, monitor
-Argo and check /api/server/config for isInitialized immediately. Ensure
-owner claims first admin privately at http://immich.home.arpa. If unreleased,
-reconfirm owner presence before pushing. Keep all uploads off. Verify storage
-label privately, effective config, images, mounts, migrations, restarts,
-connectivity and metrics per [step 6](immich.md#step-6--release-immich-and-verify-infrastructure-operation).
-
 ## Initial sync
 
 Argo discovered Immich and synced. All three claims bound as intended.
 ML, Valkey and PostgreSQL became Ready with matching index digests.
-GHCR returned HTTP 429 on server downloads. Let kubelet retry. While
-the endpoint is unavailable the first account is still pending. If a
-prolonged outage prevents attended registration, withhold ingress via
-Git before leaving it unattended.
+GHCR returned HTTP 429 on server downloads. Kubelet retried automatically.
+
+## Rollout verification
+
+Automatic retry succeeded on attempt four for the server without a pin
+change. All four Argo applications Synced/Healthy. All four Immich
+Deployments 1/1 with no restarts or previous terminations. Container imageIDs
+match the four pinned index digests. All services ClusterIP. Photos bound
+to immich-photos-pv, confirmed NFS mount at /data, 10 GiB postgres-data and
+5 GiB model-cache bound via local-path. Server /cache on VM root.
+
+- Ingress /api/server/ping returned pong. Both in-cluster server and ML
+  ping endpoints returned 200 from the server. Valkey PONG. PostgreSQL
+  data_checksums on, vector 0.8.7 and vchord 1.5.0. 117 rows in
+  kysely_migrations (the initial probe for migrations used the wrong name).
+  Server log scan found no ERROR, FATAL, EACCES or EPERM lines.
+- Compared /config/immich.json inside the server with base/immich.json via
+  diff. Exact match. TZ Europe/Amsterdam, IMMICH_CONFIG_FILE points there
+  and no other IMMICH_CONFIG_ variables. Successful startup and the reviewed
+  v4 layer order establish the file values override database defaults.
+- All eight Prometheus jobs up, both internal ports emitting histograms.
+  Registration and application series verification still pending at this check.
+
+## Monitoring correction
+
+All four Deployments appeared in kube_deployment_status_replicas_available.
+After authenticated browsing, v4.0.1 exposed no http_server_request_duration
+series. Replaced the two HTTP panels with successful session lookup rate
+and p95 lookup time using immich_session_repository_get_by_token_duration
+on immich-api. Verified millisecond units against the instrumented code,
+22 buckets and numeric results for both expressions with a 30m window.
+Monitoring server dry-run passed. Queue panels still need sample activity.
+
+## Account
+
+Owner confirmed private onboarding. /api/server/config reported initialized,
+one active admin and zero assets. WebSocket upgrade returned 101 on
+/api/socket.io/?EIO=4&transport=websocket. Saved the owner-selected personal
+storage label through the v4 user editor with success confirmation.

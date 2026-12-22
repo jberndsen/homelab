@@ -1807,7 +1807,7 @@
               }
             ]
           },
-          "unit": "reqps",
+          "unit": "ops",
           "noValue": "No data",
           "decimals": 3,
           "min": 0
@@ -1843,16 +1843,16 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum(rate(http_server_request_duration_count{job=\"immich-api\"}[$__rate_interval]))",
-          "legendFormat": "Requests",
+          "expr": "sum(rate(immich_session_repository_get_by_token_duration_count{job=\"immich-api\"}[$__rate_interval]))",
+          "legendFormat": "Lookups",
           "refId": "A",
           "instant": false,
           "range": true
         }
       ],
-      "title": "API · request rate",
+      "title": "API · session lookups per second",
       "type": "timeseries",
-      "description": "Instrumented requests across the API. Idle routes may have no samples."
+      "description": "Successful session repository lookups by token. Requests may skip this operation."
     },
     {
       "datasource": {
@@ -1907,7 +1907,7 @@
               }
             ]
           },
-          "unit": "s",
+          "unit": "ms",
           "noValue": "No data",
           "decimals": 3,
           "min": 0
@@ -1943,16 +1943,16 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "histogram_quantile(0.95, sum by (le) (rate(http_server_request_duration_bucket{job=\"immich-api\"}[$__rate_interval])))",
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(immich_session_repository_get_by_token_duration_bucket{job=\"immich-api\"}[$__rate_interval])))",
           "legendFormat": "p95",
           "refId": "A",
           "instant": false,
           "range": true
         }
       ],
-      "title": "API · p95 response time",
+      "title": "API · p95 session lookup time",
       "type": "timeseries",
-      "description": "Estimated across all instrumented routes. No percentile without requests."
+      "description": "Time spent looking up sessions by token in milliseconds. Excludes other request processing. No percentile without lookups."
     },
     {
       "datasource": {
