@@ -19,7 +19,7 @@ spec:
       terminationGracePeriodSeconds: 60
       containers:
       - name: postgres
-        image: ghcr.io/immich-app/postgres:17-vectorchord1.5.0-pgvector0.8.7@sha256:d00cde6e900a6d0bf4e17bc8301f06ff7689163f4201060b6524a704d4d790f0
+        image: ghcr.io/immich-app/postgres:17-vectorchord1.5.0-pgvector0.8.7@sha256:2da8a0f935d6193df18e05f55ecf56f1c2b5bb9b0e529be4e0f4bb38a5865556
         imagePullPolicy: IfNotPresent
         resources:
           requests:
