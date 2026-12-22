@@ -34,16 +34,49 @@ stat -f '%z %Sm' /Volumes/photos/backups/*.gz
 gzip -t /Volumes/photos/backups/*.gz
 ```
 
+## First sample and playback · 21:32–21:34 CET
+
+Owner reported one 4K HDR stream without buffering during the sample
+and explicitly accepted this playback check. Mode not reported. Two-stream
+capacity remains a sizing target, untested. No tuning warranted by this run.
+At 21:32:50 kubectl top showed ML 682m / 806 MiB and Jellyfin 33m /
+568 MiB. In the 10-minute Prometheus window ending around 21:34, VM
+one-minute busy CPU peaked at 12.1%, available RAM stayed above 9.2 GiB,
+ML working set reached 1,404 MiB. No server or ML ERROR/FATAL matches.
+Real immich-workers series showed active face and search work. Port 8082
+then showed 10 completed each for metadata, storage template, face detection
+and smart search, 12 thumbnails and 15 recognition jobs. All active gauges
+zero and no active, waiting, paused, delayed or failed queue entries at 21:34.
+
+Eight HEIC and two JPEG files. All ten had dimensions, original date,
+search embedding and matching storageLabel/localDateTime year/month paths.
+Eight with GPS and timezone. Compare against source privately. All ten
+nonempty files read over SMB and NFS matched asset.checksum (SHA-1).
+Compared SMB by originalPath and NFS by sorted digest set. No video or
+Live Photo pair in this batch. No owner confirmation yet of edit fidelity,
+downloads, date boundaries, collisions or independent deletion.
+
+## Remount passed · 21:35 CET
+
+Owner confirmed phone completion without errors. Rechecked unchanged files
+and idle worker gauges. Ran `kubectl -n immich delete pod immich-server-99797db87-2b45z`
+then `kubectl -n immich rollout status deployment/immich-server`.
+UID prefix changed from 4b358e78 to e9f647a5. All four Pods ready,
+df -T /data verified same photos NFS export and ingress ping returned pong.
+Identical database path/checksum fingerprint and ten matching files over
+both SMB and NFS after replacement. No PVC, NAS or configuration change.
+
+## Edited appearance passed
+
+Owner confirmed Immich displays the intended Apple Photos edit on a
+separate test photo. Retention of the unedited source and edit history
+was not established.
+
 ## Resume step 7 only
 
-Owner can test one stream. Keep the two-stream sizing target. Confirm
-acceptance scope and actual playback mode, time, stalls and upload result.
-Use only a disposable album on home Wi-Fi, full-library backup off.
-Check [sample acceptance](immich.md#acceptance-and-owner-checklists),
-including edits, originals, metadata, Live Photo, video, face/search and
-owner-only disposable deletion in Apple Photos after verifying upload.
-Compare Prometheus queue series and Jellyfin, Immich and VM usage over
-the actual overlap. Check SMB layout, capture-date boundaries and collisions.
-After jobs drain and uploads stop, compare file counts and checksums before
-and after replacing only the immich-server Pod. Verify new UID, NFS mount,
-ping and sample access. Preserve PVCs. Optional VPN access unverified.
+Ask one question at a time and wait for each answer. Next, check a short
+video in the sample album through the web client. Then check Live Photo
+motion, downloaded originals and resolution, capture dates and locations,
+date boundaries, filename collisions and independent disposable deletion.
+See [sample checks](immich.md#acceptance-and-owner-checklists).
+Do not repeat dump, playback or remount. Full import stays off. VPN unverified.
