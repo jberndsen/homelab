@@ -35,7 +35,7 @@ Download comparison (`7cdb185`) matches format and resolution.
 Unmodified export comparison (`54ba2b1`) confirmed different portrait pixels.
 Owner accepted the portrait with originals retained. Two unadjusted HEIC files matched byte for byte (`51218b1`).
 Independent deletion passed (`0f620fa`). Midnight and filename collision checks passed.
-Only the two synthetic patterns were moved to trash during the final checks.
+Final step 7 evidence on main at `e5bdfb1`. Only the two synthetic patterns were moved to trash during the final checks.
 No PR, deployment change, full import or pending owner action. No local
 fixtures required on resume. See step evidence for the accessibility date
 discrepancy and unverified VPN, second stream and restore. The next request
