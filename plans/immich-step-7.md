@@ -118,18 +118,39 @@ it from Apple Photos and refreshing Immich in the browser. All ten sample
 files with readable capture dates matched their year/month directories
 over SMB. None crossed a UTC day boundary.
 
-## Resume step 7 only
+## Midnight and filename collision passed · 2026-12-22
 
-Chrome was in active use. No fixture selected or uploaded. When available,
-use the signed-in Immich web client to upload the two disposable JPEGs in
-`tmp/step7/{a,b}/immich-step7-check.jpg` separately. If missing, use two
-different test patterns with this identical filename and set both using
-`exiftool -DateTimeOriginal='2026:03:01 00:15:00' -OffsetTimeOriginal='+01:00'`.
-Ensure both are absent before retrying. Check for two distinct intact files
-by comparing bytes on SMB in the same person's 2026/03 directory (February
-in UTC), and verify local date in the timeline. Move only the verified
-fixtures to Immich trash via the UI. Never empty trash or edit NAS files.
-Check video queue metrics and final service health before closing step 7.
-Ask one question at a time.
-See [sample checks](immich.md#acceptance-and-owner-checklists).
-Do not repeat dump, playback or remount. Full import stays off. VPN unverified.
+Uploaded two different synthetic JPEGs separately through the signed-in
+web client with the same filename and EXIF local capture time.
+To repeat with two fresh test patterns, use the same basename in separate
+directories under tmp/ and apply these tags to each disposable JPEG:
+
+```sh
+exiftool -DateTimeOriginal='2026:03:01 00:15:00' -OffsetTimeOriginal='+01:00' "$sample"
+```
+
+The database recorded March 1 at 00:15 local and February 28 at 23:15 UTC.
+The timeline heading, Info panel and NAS folder used March 1 or 2026/03
+as appropriate. Thumbnail accessibility labels said February 28, a display
+discrepancy. The second NAS filename gained +1 before the extension. Each
+file matched its respective source byte for byte over SMB. Verify with
+`cmp "$sample" "$stored"` using the matching mounted path. Matched both
+test IDs before moving the two patterns to Immich trash via the web UI.
+Confirmed two trashed test rows and ten active images. No direct NAS edits
+or permanent deletion. The earlier video and one other image were also
+in trash at the final check. No assumption about who moved them.
+
+## Final checks · 21:57 CET
+
+Node Ready, four Argo applications Synced/Healthy, four ready Immich Pods
+with zero restarts, three bound claims, no new Immich warning events since
+initial startup. Ingress ping returned pong. All eight Prometheus targets
+up. The worker endpoint showed idle active gauges and Prometheus returned
+one completion for `immich_queues_video_conversion_completed_total`.
+Together with the first batch this confirms all five dashboard queue names.
+Check with the [monitoring queries](../infrastructure/node-main/ns-monitoring/README.md#read-only-cluster-inspections)
+using `{job="immich-workers",__name__=~"immich_queues_.*"}`.
+
+Step 7 complete on main. No tuning, configuration change or full import.
+Optional VPN access, two-stream performance and recovery remain unverified.
+Next is step 8, repository audit and owner handoff.

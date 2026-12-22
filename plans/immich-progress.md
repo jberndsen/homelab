@@ -3,8 +3,8 @@
 This ledger is the execution checkpoint for [the Immich plan](immich.md).
 Read that plan's clean-session execution contract before changing status.
 
-Status: steps 1 through 6 complete. The separate storage maintenance is complete.
-Step 7 is paused for remaining sample checks. Resume from updated main.
+Status: steps 1 through 7 complete. The separate storage maintenance is complete.
+Step 8 is pending. Resume from updated main.
 Last execution update: 2026-12-22.
 
 ## Step status
@@ -17,7 +17,7 @@ Last execution update: 2026-12-22.
 | 4 | Photos NFS preparation and validation | complete | [Photos mount, browsing and cleanup evidence](immich-step-4.md) |
 | 5 | Complete deployment preparation on a non-deploying branch | complete | [Preparation evidence](immich-step-5.md) |
 | 6 | Release Immich and verify infrastructure | complete | [Release evidence](immich-step-6.md) |
-| 7 | Phone samples, native backup and playback coexistence | waiting | [Resume and dump evidence](immich-step-7.md) |
+| 7 | Phone samples, native backup and playback coexistence | complete | [Sample and dump evidence](immich-step-7.md) |
 | 8 | Repository audit and owner handoff | pending | — |
 
 Allowed statuses: pending, in progress, waiting, complete. A later session
@@ -26,7 +26,7 @@ only when that step's acceptance is satisfied and durable evidence is recorded.
 
 ## Current checkpoint — 2026-12-22
 
-[Step 7 waiting](immich-step-7.md) on main after step 6 completion
+[Step 7 complete](immich-step-7.md) on main after step 6 completion
 `e244fed`. Dump checkpoint `0a8b4cd`. Native dump created once and verified via NFS and SMB.
 Phone reported success. Ten files verified before and after server Pod replacement.
 Owner accepted one smooth 4K HDR stream. No config or NAS policy changes.
@@ -34,9 +34,12 @@ Sample evidence at `4d5f229`. Edited appearance passed. Video with sound passed 
 Download comparison (`7cdb185`) matches format and resolution.
 Unmodified export comparison (`54ba2b1`) confirmed different portrait pixels.
 Owner accepted the portrait with originals retained. Two unadjusted HEIC files matched byte for byte (`51218b1`).
-Independent deletion passed (`0f620fa`). Resume the midnight and filename collision test when Chrome is free.
-Resume step 7 only, one question at a time, waiting for each reply. Full import stays off. Step 8
-(repository audit and owner handoff) has not begun.
+Independent deletion passed (`0f620fa`). Midnight and filename collision checks passed.
+Only the two synthetic patterns were moved to trash during the final checks.
+No PR, deployment change, full import or pending owner action. No local
+fixtures required on resume. See step evidence for the accessibility date
+discrepancy and unverified VPN, second stream and restore. The next request
+starts step 8, repository audit and owner handoff. It has not begun.
 
 ## Step 6 checkpoint — 2026-12-22
 

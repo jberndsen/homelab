@@ -75,6 +75,13 @@ location and downloaded originals. Test phone deletion only on an uploaded
 throwaway item and verify server retrieval afterward. Avoid device cleanup
 and synchronized deletion actions. Stop if edits or metadata are missing.
 
+The [sample checks](../../../plans/immich-step-7.md) confirmed that a
+portrait can retain its visible edit and resolution while differing from
+the camera original. Keep Apple originals and iCloud coverage. For photos
+near midnight, check the Info panel and capture offset. Thumbnail accessibility
+labels can show the previous date even when the timeline and storage folder
+are correct. Same-name uploads can gain a +1 suffix.
+
 Only after sample acceptance check local originals finished downloading and
 space remains. Select the full library, enable automatic and background backup
 and keep the app open on power and home Wi-Fi for initial catch-up. Check
