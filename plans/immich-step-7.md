@@ -90,12 +90,23 @@ with nonzero state differed in size, including the download. This
 association cannot establish the cause or quality impact. No proof
 of unmodified source preservation. Keep originals and iCloud.
 
+## Unmodified export comparison
+
+The owner supplied an Apple Photos unmodified export. Its AAE sidecar
+listed DepthEffect. ExifTool confirmed matching HEIC format, dimensions,
+Display P3, capture time including offset and subseconds, and GPS coordinates.
+The download was about 28% smaller. ImageIO decoding into 8-bit Display P3
+with orientation corrected confirmed different pixels. Both files yielded
+disparity, portrait matte and HDR gain map data of matching lengths but
+different contents. This is consistent with a rendered portrait. It does
+not identify where processing occurred or prove visible quality loss.
+The download cannot replace this camera original for archival purposes.
+
 ## Resume step 7 only
 
-Ask one question at a time. Next compare the same sample with an Apple
-Photos Export Unmodified Original in a separate folder. Check image
-and auxiliary data before deciding on the rendition tradeoff with the
-owner. Then verify an unadjusted sample, date boundaries, filename
+Ask one question at a time. Confirm whether the owner accepts the visible
+portrait rendition in Immich while keeping camera originals in Apple Photos
+and iCloud. Then verify an unadjusted sample, date boundaries, filename
 collisions and independent deletion using a disposable sample.
 See [sample checks](immich.md#acceptance-and-owner-checklists).
 Do not repeat dump, playback or remount. Full import stays off. VPN unverified.
