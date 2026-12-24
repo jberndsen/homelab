@@ -10,11 +10,46 @@ and [network facts](infrastructure/network/system.md) before recovery.
    Verify the [photos PV](infrastructure/node-main/cluster/nfs-storage/immich-photos-persistentvolume.yaml) and [matching database and NAS recovery point](infrastructure/node-main/ns-immich/README.md#recovery-untested) before starting Immich. A VM restore alone cannot recover photos. Keep clients blocked until the [Immich checks](infrastructure/node-main/ns-immich/README.md#update-smoke-checks) pass using controlled test access.
 3. Install a supported Proxmox version compatible with the selected recovery archives on `node-main` if the host was lost, using the recorded network settings. Verify recovery requirements rather than treating an old inspection's version as a pin. Keep recovery backups outside the host as well.
 4. Choose the recovery path **before starting the VM**. An [ordinary full-VM restore](infrastructure/node-main/ns-argo/SETUP.md#ordinary-vm-restore) may resume Argo immediately against newer Git. For a pause before reconciliation, use a backup prepared by the [guarded procedure](infrastructure/node-main/ns-argo/SETUP.md#guarded-proxmox-backup-and-restore); loss of Git/network access is not a reliable pause. Restore VM 103 with its application-data disks. Select a successful backup, verify availability and freshness, and validate its restore procedure.
-5. If creating a new VM instead, use the recorded network/SSH settings, install `nfs-common` and a K3s version compatible with the recovery point (last verified `v1.36.2+k3s1`) using [the K3s configuration](infrastructure/node-main/secrets-encryption/k3s-server-config.yaml). Clone this repository on the laptop and configure its `kubectl` access. Confirm the intended data/storage restoration with the owner; a fresh cluster does not recover databases from Git.
+5. If creating a new VM instead, use the recorded network/SSH settings, install `nfs-common` and a K3s version compatible with the recovery point (last verified `v1.36.2+k3s1`) using [the K3s configuration](infrastructure/node-main/secrets-encryption/k3s-server-config.yaml). Clone this repository on the laptop and configure its `kubectl` access. Apply the [kubelet image cleanup policy](#k3s-image-cleanup-on-vm-103). Confirm the intended data/storage restoration with the owner; a fresh cluster does not recover databases from Git.
 6. For a fresh cluster, follow [Fresh cluster](infrastructure/node-main/ns-argo/SETUP.md#fresh-cluster): manually apply `cluster/`, bootstrap Argo, then apply the **disabled copy** of the ApplicationSet. The tracked template enables automation and must wait until recovery checks pass. Retain all keys needed for existing ciphertext. Restore verified sealing keys using `/Volumes/backups/NUC/kubernetes/README.md`; sync only Sealed Secrets, restarting its controller if keys were imported after startup. Restore application data before starting media. Sync media's two SealedSecrets first and verify decryption, then review storage and manually sync workload groups. Tracked files render without ignored plaintext Secrets.
 7. For existing-cluster adoption, follow the [Secret ownership and workload adoption checks](infrastructure/node-main/ns-argo/SETUP.md#sealed-secrets). Stop on unexpected storage differences; never delete/recreate storage or use force/replace. If application backups are unavailable, obtain an explicit owner decision before initializing empty data and configuring apps again.
 8. Run the [read-only recovery and smoke checks](infrastructure/node-main/ns-argo/SETUP.md#recovery-checks), including app access, bindings, Homepage widgets and Jellyfin playback from NAS. Check VPN routing against the network record. The [infrastructure test manifests](infrastructure/node-main/tests) include NAS writes and are not read-only checks. Enable automation only after the recovered cluster's keys, data, storage and smoke checks pass and resuming is approved.
 9. Verify continuing Proxmox backups with application PVC disk coverage, separate NAS-media and repository backups, and independent encrypted key recovery with its password-manager passphrase. Git configuration, VM application data, NAS media and sealing keys each need their own recovery source; backups on a lost host/NAS cannot recover that device.
+
+## K3s image cleanup on VM 103
+
+On a fresh VM, [install the kubelet policy](infrastructure/node-main/k3s/10-image-gc.yaml)
+after K3s installation and before Argo bootstrap. On a restored VM, check the
+effective setting first and respect the recovery pause before restarting K3s.
+This host file is outside Argo. K3s v1.32+ supports
+[kubelet drop-ins](https://docs.k3s.io/installation/configuration#kubelet-configuration-files).
+The YAML must have a `.conf` extension on the VM. Leave `00-k3s-defaults.conf` intact.
+
+Run from the laptop at the repository root. Review any existing custom drop-in
+before replacing it. The single-node API briefly goes offline during restart.
+
+```sh
+kubectl get nodes -o wide
+source_file=infrastructure/node-main/k3s/10-image-gc.yaml
+target=/var/lib/rancher/k3s/agent/etc/kubelet.conf.d/10-image-gc.conf
+vm=jeroen@192.168.30.103
+payload=$(base64 < "$source_file" | tr -d '\n')
+digest=$(shasum -a 256 "$source_file" | cut -d ' ' -f1)
+ssh -t "$vm" "sudo -v && echo '$payload' | base64 -d | sudo install -m 0600 /dev/stdin '$target' &&
+  echo '$digest  $target' | sudo sha256sum -c - && sudo systemctl restart k3s"
+kubectl wait --for=condition=Ready node/vm-ubuntu-k3s --timeout=120s
+kubectl get --raw /api/v1/nodes/vm-ubuntu-k3s/proxy/configz |
+  jq '.kubeletconfig.imageMaximumGCAge'
+kubectl get pods -A
+```
+
+Expect `720h0m0s` (30 days). The kubelet tracks unused images from its
+last restart, so frequent restarts can postpone [age-based cleanup](https://kubernetes.io/docs/concepts/architecture/garbage-collection/#garbage-collection-of-unused-containers-and-images).
+Disk-pressure cleanup still applies. Rollbacks may require registry access.
+The initial cache cleanup is unnecessary on a new VM. Keep Ubuntu's
+`fstrim.timer` enabled so discarded blocks can be released before later backups.
+To roll back, restore the previous drop-in or rename the new file to end in
+`.disabled` on the VM, restart K3s and repeat the checks.
 
 ## UPS shutdown on Proxmox
 
