@@ -40,6 +40,6 @@
   },
   "storageTemplate": {
     "enabled": true,
-    "template": "{{y}}/{{MM}}/{{filename}}"
+    "template": "{{y}}/{{MM}}/{{y}}-{{MM}}-{{dd}}-{{HH}}{{mm}}{{ss}}"
   }
 }

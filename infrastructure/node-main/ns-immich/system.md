@@ -17,6 +17,8 @@ and [agreed scope](../../../plans/immich.md#confirmed-scope).
 - The owner accepts the visible Apple Photos portrait in Immich even when
   its pixels differ from the camera original. Keep the camera originals in
   Apple Photos and iCloud.
+- On 2026-12-24 the owner chose readable capture timestamps over source
+  filenames for existing imports and future uploads across all accounts.
 - The owner does not use Live Photos and excludes them from acceptance testing.
 - Home-only HTTP is accepted pending a shared trusted HTTPS solution. Avoid
   public exposure and VPN changes. Prioritize smooth media playback over

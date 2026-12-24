@@ -110,8 +110,16 @@ are correct. Same-name uploads can gain a +1 suffix.
 ## Storage, monitoring and backups
 
 Browse or copy files from photos without reorganizing them. Expect
-`library/<label>/<year>/<month>/<filename.ext>` after processing. Check actual
-timezone and collisions. Check shared pool space and quotas in UniFi, including
+`library/<label>/2026/12/2026-12-24-143052.heic` after processing.
+The global [template](base/immich.json) uses capture time in Europe/Amsterdam
+and a 24-hour clock. Immich adds suffixes such as +1 for collisions.
+Original filenames in Immich can differ from NAS names. To apply a changed
+template to existing uploads, verify a fresh database dump, wait for Argo
+and check the mounted template, then run Administration → Job Queues →
+Storage Template Migration. Verify paths against the NAS and take another
+dump. A pre-migration database references the old paths.
+
+Check shared pool space and quotas in UniFi, including
 generated files and dumps. The 1 TiB claim does not reserve NAS capacity.
 Expand the pool through supported UNAS procedures before exhaustion and
 recheck share limits and writes. Monitor VM root separately for database,

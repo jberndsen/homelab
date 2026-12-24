@@ -2,8 +2,8 @@
 
 1. Add a finance namespace with [Budgero](https://budgero.app/docs/self-hosting-guide)
    to try replacing YNAB.
-2. Complete the owner-led [Immich import](../infrastructure/node-main/ns-immich/README.md#full-import-and-second-account),
-   review resource use and confirm results before onboarding the second phone.
+2. Review resource use and [verify the completed Immich import](../infrastructure/node-main/ns-immich/README.md#full-import-and-second-account)
+   before onboarding the second phone.
    [Implementation and sample validation](immich-step-8.md) are complete.
    Keep originals and iCloud until independent versioned offsite protection
    and a successful joint database and library recovery test (item 11).

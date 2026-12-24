@@ -4,7 +4,8 @@ This ledger is the execution checkpoint for [the Immich plan](immich.md).
 Read that plan's clean-session execution contract before changing status.
 
 Status: all eight steps complete. The separate storage maintenance is complete.
-No implementation steps remain. Full import is owner-led and pending.
+No implementation steps remain. Owner reported the initial import finished on 2026-12-24.
+Resource review and owner acceptance remain separate follow-ups.
 Last execution update: 2026-12-22.
 
 ## Step status
@@ -150,7 +151,7 @@ capacity measurements with dates/windows in step evidence instead.
 
 These are not automatic extra implementation steps:
 
-- Complete full-library import and check progress/errors/sample assets.
+- Check errors and sample assets from the completed import.
 - Review resource behavior after the full import; request a bounded adjustment
   if playback or photo use shows problems.
 - Confirm satisfaction before onboarding the wife with a separate account.

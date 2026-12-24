@@ -1,6 +1,6 @@
 # Immich implementation handoff
 
-Status: all eight steps complete. [Step 6](immich-step-6.md) released [v4.0.1](immich-step-5.md#immich-v401--2026-12-22). [Step 7](immich-step-7.md) completed sample validation. [Step 8](immich-step-8.md) delivered the owner checklist. Full import remains owner-led. The separate 32 GiB
+Status: all eight steps complete. [Step 6](immich-step-6.md) released [v4.0.1](immich-step-5.md#immich-v401--2026-12-22). [Step 7](immich-step-7.md) completed sample validation. [Step 8](immich-step-8.md) delivered the owner checklist. The owner reported import completion on 2026-12-24. The separate 32 GiB
 root filesystem increase is [complete](immich-root-growth.md). See the
 [progress ledger](immich-progress.md) and [photos storage validation](immich-step-4.md).
 Planning date: 2026-11-06. No workloads or NAS settings were changed during
@@ -200,8 +200,8 @@ step in the next session. Do not mark it complete merely to reach a clean stop.
 ## Storage decisions and prerequisites
 
 - Enable Immich's storage template before bulk import, with readable per-user
-  storage labels and capture-date layout `person/year/month/filename.ext`
-  (for example `jeroen/2026/11/IMG_1234.HEIC`). Preserve actual source extensions
+  storage labels and capture-date layout `person/year/month/YYYY-MM-DD-HHmmss.ext`
+  (owner revision on 2026-12-24 after the initial import). Preserve actual source extensions
   and formats, including videos; do not convert everything to HEIC. Confirm
   template syntax and user-label behavior against the chosen release. Let
   Immich manage collision handling and file moves; document that direct NAS
