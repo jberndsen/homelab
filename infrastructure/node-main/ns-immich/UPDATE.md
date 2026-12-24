@@ -1,20 +1,15 @@
-# Immich update instructions for a clean agent
+# Immich updates
 
-Use this document when the owner requests an Immich update. Read it together
-with AGENTS.md and the deployed application's operations documentation.
-
-**Ready for reviewed updates.** Checked against the installed v4.0.1
-deployment in [step 8](immich-step-8.md). No upgrade or restore was performed.
+Follow [repository policy](../../../AGENTS.md) for all four images.
 If an automatic mobile update breaks compatibility, retain local copies,
 pause affected uploads and request a reviewed server update. Verify catch-up
 on each affected phone after compatibility is restored.
 
 ## Scope and prerequisites
 
-- Read [the implementation decisions](immich.md), relevant
-  infrastructure/**/system.md records, and [Immich operations](../infrastructure/node-main/ns-immich/README.md).
-- Read [Argo operations](../infrastructure/node-main/ns-argo/SETUP.md) and
-  [monitoring operations](../infrastructure/node-main/ns-monitoring/README.md).
+- Read [owner decisions](system.md), [node facts](../system.md) and [Immich operations](README.md).
+- Read [Argo operations](../ns-argo/SETUP.md) and
+  [monitoring operations](../ns-monitoring/README.md).
 - Use local kubectl with its configured context, starting with
   `kubectl get nodes -o wide`. Inspect Git status, Argo state, deployed image
   digests, workload health and current database backup status. Preserve unrelated
@@ -49,8 +44,9 @@ on each affected phone after compatibility is restored.
 
 - Update immich-server and immich-machine-learning as one reviewed release
   change, with matching release versions and exact pinned digests. Keep
-  automerge off. This exception must be documented in AGENTS.md, Renovate and
-  the update guides before use; the owner approved it in the implementation plan.
+  automerge off. Check the [Renovate rules](../../../renovate.json) and
+  [Dependency Dashboard](https://github.com/jberndsen/homelab/issues/2)
+  for all four images. Only the server and ML share a release group.
 - Keep PostgreSQL and Valkey updates separate. If a target release requires a
   prerequisite database/extension migration, document and execute the supported
   sequence separately before the application update. Never substitute a new
@@ -63,7 +59,7 @@ on each affected phone after compatibility is restored.
   Review any Argo prune/delete action explicitly; do not delete PVCs or use
   force/replace as an update shortcut.
 - Before pushing or merging a deploying change, take a fresh application-native
-  database backup using the deployed release's supported procedure. Verify
+  [database backup](README.md#native-backup-and-preservation). Verify
   successful completion and the nonempty NAS file; record its identity privately
   and protect the pre-update recovery point from routine retention until the
   update is accepted. Confirm required asset-file availability and describe the
@@ -71,9 +67,8 @@ on each affected phone after compatibility is restored.
 - For changes that require a coordinated asset/database recovery point, follow
   upstream guidance and the application's documented procedure. Do not claim
   current NAS files plus a dump are an independent historical asset backup.
-  If the supported upgrade needs protection unavailable under the owner's
-  no-snapshots/no-offsite initial scope, explain that concrete gap and obtain
-  a decision before the deploying change. Do not silently introduce snapshots.
+  If the upgrade needs additional protection, agree on a recovery point
+  with the owner before deployment.
 
 ## Deploy and verify
 
@@ -83,9 +78,7 @@ on each affected phone after compatibility is restored.
 2. Wait for Argo sync and each affected rollout. Inspect readiness, startup and
    migration errors, events and restart/OOM evidence. Verify actual running
    digests. Bound waits and investigate failures instead of retrying blindly.
-3. Check browser and iPhone login, sample photo/video upload and original
-   download, dates/locations, expected storage layout, ML/search and database
-   backup operation. Use disposable assets for deletion checks and never alter
+3. Run the [smoke checks](README.md#update-smoke-checks). Use disposable assets for deletion checks and never alter
    the owner's real library to test an update. Verify existing media playback
    and relevant Grafana views/scrape targets; inspect resource contention.
 4. Distinguish completed checks from owner-dependent iPhone checks still pending.
@@ -109,24 +102,17 @@ backup verification, rollout/smoke evidence and remaining limitations. Do not
 claim recovery was tested unless it actually was; an isolated restore exercise
 is not part of routine updates by default.
 
-## Installed baseline and procedures
+## Release references
 
-Use [operations](../infrastructure/node-main/ns-immich/README.md) for
-[backup and preservation](../infrastructure/node-main/ns-immich/README.md#native-backup-and-preservation)
-and [smoke checks](../infrastructure/node-main/ns-immich/README.md#update-smoke-checks).
-The [production overlay](../infrastructure/node-main/ns-immich/overlays/prod/kustomization.yaml)
-uses [base manifests](../infrastructure/node-main/ns-immich/base) and
-[Git-managed config](../infrastructure/node-main/ns-immich/base/immich.json).
-Deployment and Service names match in namespace immich: immich-server,
-immich-machine-learning, postgres and valkey. Compare with
-[initial v4.0.1 release and Compose](immich-step-5.md#immich-v401--2026-12-22)
-and [chart comparison](immich-step-5.md#v4-monitoring-and-probe-review).
-Use [v4.0.1 Compose](https://github.com/immich-app/immich/blob/276e3c4d6ad2090ae82fbd530a3cef6912ecae1a/docker/docker-compose.yml)
+Check the [production overlay](overlays/prod/kustomization.yaml),
+[deployed image pins](base) and [managed settings](base/immich.json).
+Use the last reviewed [v4.0.1 release](https://github.com/immich-app/immich/releases/tag/v4.0.1),
+[Compose file](https://github.com/immich-app/immich/blob/276e3c4d6ad2090ae82fbd530a3cef6912ecae1a/docker/docker-compose.yml)
 and [chart 0.14.0](https://github.com/immich-app/immich-charts/tree/65198d337f8d3dd295b2b9adda79751a533789ee/charts/immich)
-(app v4.0.0, common 5.4.0) as the first comparison points. Preserve the
-reviewed PostgreSQL 17 / VectorChord 1.5.0 / pgvector 0.8.7 combination
-and Valkey 9.1.2 unless separately updating them. Refresh these references
-after each accepted update. See [Renovate verification](immich-step-8.md#renovate).
+(app v4.0.0, common 5.4.0) for comparison. Compose uses PostgreSQL 19.
+The local installation retains PostgreSQL 17 with VectorChord and pgvector.
+Keep the TCP readiness check during socket-only database initialization.
+Refresh these references after each accepted release.
 
 Upstream references: [upgrading](https://docs.immich.app/install/upgrading/),
 [backup and restore](https://docs.immich.app/administration/backup-and-restore/),

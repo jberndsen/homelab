@@ -79,8 +79,7 @@ refreshes every 30 seconds.
 
 Immich scrapes use the internal server Service on 8081 (API) and 8082
 (workers). Only application HTTP goes through ingress. The API panels use the
-[observed v4.0.1 session lookup histogram](../../../plans/immich-step-6.md#monitoring-correction).
-These measure successful session lookups by token in milliseconds. One
+session lookup histogram to measure successful session lookups by token in milliseconds. One
 request may skip a lookup and the timing excludes other request processing.
 Inspect `{job="immich-api",__name__=~"immich_session_repository_get_by_token_duration.*"}`
 during authenticated browsing and `{job="immich-workers",__name__=~"immich_queues_.*"}`
@@ -179,7 +178,7 @@ When updating either dashboard, keep its own UID/title, `id: null`,
 PromQL against actual series, review the diff, then push main for Argo. Verify
 provisioned JSON, queries, original targets and unchanged history after rollout.
 Do not change resources from idle-only measurements or treat this dashboard as
-proof of two-stream/Immich coexistence; the [sample test](../../../plans/immich-step-7.md) covered one stream.
+proof of two-stream playback during indexing. Only one stream has been tested.
 
 Strict-scope grafana-admin supplies the initial admin-user/admin-password.
 Anonymous access and self-signup are disabled. The bootstrap password only
@@ -420,8 +419,7 @@ The same TLS/discovery and name-scoped nodes/metrics permission also serve
 periods, throttled periods/seconds, RSS, cache, swap and OOM-event counters are
 retained. Empty identities and `container=POD` are excluded; no duplicate CPU
 usage or working-set series are collected. No nodes/proxy or socket access is
-needed. See [step-2 evidence](../../../plans/immich-step-2.md) for verified
-ServiceAccount access, cardinality and the start of this additional history.
+needed.
 
 ```promql
 rate(container_cpu_usage_seconds_total{job="kubelet-resource",namespace="media",container!="",container!="POD"}[5m])

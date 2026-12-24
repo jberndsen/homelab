@@ -1,11 +1,8 @@
 # Current state
 
 - UniFi gateway: Cloud Gateway Max.
-- The owner requested on 2026-10-22 that Home Assistant and its dependent
-  devices have stable IP addresses managed through UniFi, introduced one
-  device at a time with connectivity validation. Recheck current UniFi
-  reservations before changing them; dated device checks are in the
-  [HA stability plan](../../plans/home-assistant-stability.md).
+- The owner wants stable UniFi reservations for Home Assistant and its
+  dependencies, with connectivity verified one device at a time.
 - Home switches are USW Lite 8 PoE. Proxmox and the UPS management port connect
   to the same UPS-powered switch. The Proxmox port has native Servers VLAN `30`
   and allows tagged VLANs.
@@ -26,6 +23,4 @@
   record `*.home.arpa` resolves to that address.
 - Public DNS for `notech.foo` is managed in Cloudflare. The UniFi Gateway
   manages DDNS for `vpn.no.tech.foo`.
-- `argocd.home.arpa` uses the wildcard DNS record and Traefik HTTP entry point.
-  Laptop VPN routing can prevent Kubernetes API access; verify LAN/VPN
-  connectivity when troubleshooting API timeouts.
+- The laptop VPN can interfere with Kubernetes API access.

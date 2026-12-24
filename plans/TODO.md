@@ -2,11 +2,9 @@
 
 1. Add a finance namespace with [Budgero](https://budgero.app/docs/self-hosting-guide)
    to try replacing YNAB.
-2. Review resource use and [verify the completed Immich import](../infrastructure/node-main/ns-immich/README.md#full-import-and-second-account)
-   before onboarding the second phone.
-   [Implementation and sample validation](immich-step-8.md) are complete.
-   Keep originals and iCloud until independent versioned offsite protection
-   and a successful joint database and library recovery test (item 11).
+2. [Verify iPhone backup and onboard the second account](../infrastructure/node-main/ns-immich/README.md#full-import-and-second-account).
+   Confirm automatic upload of a new photo and spot-check older downloads.
+   Check for missing video thumbnails after indexing and retry missing jobs.
 3. Plan how to reinstall the second node with Proxmox and use it for cluster
    capacity or backup.
 4. Complete [Home Assistant validation and follow-ups](home-assistant-stability.md):
@@ -41,18 +39,14 @@
     owner's requested newly offered UniFi service with Backblaze. Confirm the
     service and its capabilities during that work. Protect critical data;
     exclude replaceable media files, with the exact selection confirmed before
-    implementation. Include photo originals in the scope discussion, retention
-    against accidental deletion, and a restore test; mirroring alone must not
-    be assumed to provide recoverable history. This is separate from and out of
-    scope for the Immich planning session.
-    Revisit whether local NAS snapshots are worthwhile and choose retention
-    with storage costs in mind; snapshots are deferred from the initial Immich
-    deployment by owner decision.
+    implementation. Retain recoverable versions against accidental deletion
+    and test restores. Keep Apple originals and iCloud until versioned offsite
+    backups protect both photo assets and database dumps and a joint recovery
+    test succeeds. Review local NAS snapshot retention and storage costs.
 12. Introduce trusted HTTPS consistently across internal applications,
     including Immich. Plan certificate issuance, client trust, renewal and
-    ingress/DNS changes while preserving private access. Keep this separate
-    from the initial Immich deployment, which retains internal HTTP, and
-    coordinate with any future ingress/SSO changes in item 7.
+    ingress/DNS changes while preserving private access. Coordinate with
+    any future ingress/SSO changes in item 7.
 
 ## Optional monitoring and recovery follow-ups
 

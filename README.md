@@ -16,5 +16,5 @@ separate recovery sources. Keep credentials and private keys outside Git.
 - [Monitoring operations](infrastructure/node-main/ns-monitoring/README.md)
 - [Immich operations and recovery](infrastructure/node-main/ns-immich/README.md)
   · [Full import](infrastructure/node-main/ns-immich/README.md#full-import-and-second-account)
-  · [Reviewed updates](plans/immich-update.md)
+  · [Reviewed updates](infrastructure/node-main/ns-immich/UPDATE.md)
 - [Next steps](plans/TODO.md)

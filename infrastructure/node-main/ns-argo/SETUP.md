@@ -411,7 +411,7 @@ Stateful image updates still require release review, an application-native
 backup, one pinned digest update, rollout verification and the app's smoke test.
 The Immich server and machine-learning images move together as one reviewed
 release with two pinned digests. PostgreSQL and Valkey each update separately.
-Follow the [Immich update runbook](../../../plans/immich-update.md) for all four images.
+Follow the [Immich update runbook](../ns-immich/UPDATE.md) for all four images.
 Complete release review and backup before pushing or merging a deploying change.
 
 For a new app, add `ns-<name>/overlays/prod`, declare its namespace under

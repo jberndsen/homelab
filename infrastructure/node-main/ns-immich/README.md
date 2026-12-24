@@ -1,15 +1,17 @@
 # Immich operations
 
-Released via Argo in [step 6](../../../plans/immich-step-6.md). [Step 5 evidence](../../../plans/immich-step-5.md#immich-v401--2026-12-22)
-records the selected v4.0.1 images. See the [fixed chart and probe comparison](../../../plans/immich-step-5.md#v4-monitoring-and-probe-review). See the [ledger](../../../plans/immich-progress.md) for runtime validation status.
-Follow the [owner decisions](system.md) and [Argo procedures](../ns-argo/SETUP.md).
+Use [Immich](http://immich.home.arpa) on the trusted home network.
+See [owner decisions](system.md), [updates](UPDATE.md) and [Argo operations](../ns-argo/SETUP.md).
+For an existing library start with [recovery](#recovery-untested).
 
 ## First installation
 
 1. Start with `kubectl get nodes -o wide`. Verify VM root headroom, nightly
-   backup coverage and sealing-key recovery. Confirm the [photos export](../../../plans/immich-step-4.md)
-   is restricted to the K3s VM with Collaborative Mode and SMB browsing.
-   Check `kubectl get pv immich-photos-pv` for the expected Retain mapping.
+   backup coverage and sealing-key recovery. Compare the [NAS settings](../system.md#nas-storage)
+   and `showmount -e 192.168.1.32` with the authorized K3s client.
+   Verify the stable client path in the [photos PV](../cluster/nfs-storage/immich-photos-persistentvolume.yaml)
+   with `kubectl get pv immich-photos-pv -o yaml`. UniFi can advertise a
+   different internal path. Confirm the Retain policy and SMB access.
    Stop on unexpected contents or binding. Existing libraries require recovery.
 2. Render and server dry-run this overlay and monitoring from repository root
    with `kubectl kustomize infrastructure/node-main/ns-immich/overlays/prod`
@@ -76,16 +78,15 @@ location and downloaded originals. Test phone deletion only on an uploaded
 throwaway item and verify server retrieval afterward. Avoid device cleanup
 and synchronized deletion actions. Stop if edits or metadata are missing.
 
-The [sample checks](../../../plans/immich-step-7.md) confirmed that a
-portrait can retain its visible edit and resolution while differing from
+An edited Apple portrait can retain its visible edit and resolution while differing from
 the camera original. Keep Apple originals and iCloud coverage. For photos
 near midnight, check the Info panel and capture offset. Thumbnail accessibility
 labels can show the previous date even when the timeline and storage folder
-are correct. Same-name uploads can gain a +1 suffix.
+are correct.
 
 ### Full import and second account
 
-1. The owner sample passed. Keep originals and iCloud. Confirm Download and
+1. Keep originals and iCloud. Confirm Download and
    Keep Originals has finished, check free phone space and the shared NAS
    pool, then switch from the sample album to the whole library including
    videos. Review exclusions and grant full Photos access.
@@ -113,6 +114,7 @@ Browse or copy files from photos without reorganizing them. Expect
 `library/<label>/2026/12/2026-12-24-143052.heic` after processing.
 The global [template](base/immich.json) uses capture time in Europe/Amsterdam
 and a 24-hour clock. Immich adds suffixes such as +1 for collisions.
+Live Photo videos can share the paired photo’s timestamp.
 Original filenames in Immich can differ from NAS names. To apply a changed
 template to existing uploads, verify a fresh database dump, wait for Argo
 and check the mounted template, then run Administration → Job Queues →
@@ -145,14 +147,28 @@ record size, timestamp and corresponding file set. Manual dumps consume
 retention slots. Copy the verified dump outside the rotating backups folder to a private
 recovery location and compare checksums before releasing an update. Preserve
 matching media while writes are paused. Dumps omit
-media and share the NAS failure domain. Follow the [update runbook](../../../plans/immich-update.md).
+media and share the NAS failure domain. Follow the [update runbook](UPDATE.md).
 Review server and ML together with both pins. Update PostgreSQL and Valkey
 individually. Never downgrade across migrations without compatible recovery.
 
-Use the [tested dump checks](../../../plans/immich-step-7.md#2026-12-22--preflight-and-native-dump)
-after creating the job once. Confirm a new timestamp after job submission
-and matching size over SMB and NFS. Verify the protected copy with
-`cmp "$source_dump" "$protected_dump"` using the two private paths.
+After job completion, verify a new nonempty dump over NFS and SMB.
+On the laptop with photos mounted, compare the sizes and timestamps and
+check gzip integrity. Run the creation job only once.
+
+```sh
+kubectl -n immich exec deploy/immich-server -- sh -ec '
+  df -T /data/backups
+  for f in /data/backups/*.gz; do
+    test -s "$f"
+    stat -c "%s %y" "$f"
+    gzip -t "$f"
+  done'
+stat -f '%z %Sm' /Volumes/photos/backups/*.gz
+gzip -t /Volumes/photos/backups/*.gz
+```
+
+Set `source_dump` and `protected_dump` to the private paths of the new dump
+and its protected copy. Verify with `cmp "$source_dump" "$protected_dump"`.
 Stop on any error or missing recovery files.
 
 ## Update smoke checks
@@ -168,11 +184,16 @@ curl -fsS http://immich.home.arpa/api/server/ping
 kubectl -n immich exec deploy/immich-server -- cat /config/immich.json | diff - infrastructure/node-main/ns-immich/base/immich.json
 kubectl -n immich exec deploy/valkey -- valkey-cli ping
 kubectl -n immich exec deploy/immich-server -- df -T /data
+kubectl -n immich exec deploy/postgres -- psql -U postgres -d immich -Atc 'show data_checksums; select extname, extversion from pg_extension;'
+kubectl -n immich exec deploy/immich-server -- node -e '
+  for (const url of ["http://immich-machine-learning:3003/ping", "http://immich-server:2283/api/server/ping"])
+    fetch(url).then(r => console.log(url, r.status))'
 ```
 
 Expect Synced/Healthy, four ready Deployments, matching pins, three bound
 claims, no new warnings, pong, no config diff, PONG and the photos NFS
-mount. Compare extensions and internal health with [rollout evidence](../../../plans/immich-step-6.md#rollout-verification).
+mount. Expect data checksums on, vector and vchord versions matching the
+[database image](base/postgres-deployment.yaml) and both HTTP checks returning 200.
 Test browser and phone login, [sample uploads and downloads](#iphone-sample-and-subsequent-import),
 search, face processing, queues, database backup, monitoring and playback
 before resuming bulk uploads. Keep the pre-update dump protected.
