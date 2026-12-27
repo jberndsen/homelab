@@ -31,7 +31,7 @@ spec:
             limits:
               cpu: "1"
               memory: 1Gi
-          image: lscr.io/linuxserver/radarr@sha256:07d984c203ea7f124d7382cf8155b3a84737f2d7877447259c9d20b69702d994
+          image: lscr.io/linuxserver/radarr@sha256:19c62708aa10459ab1a71261e0b3d4827f619a08a6b0d9b10deea854b587f25a
           imagePullPolicy: IfNotPresent
 
           env:
